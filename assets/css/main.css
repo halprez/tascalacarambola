@@ -75,14 +75,13 @@ h1, h2, .headline {
 
 .bar {
     position: fixed; inset: auto 0 0; z-index: 20;
-    display: grid; grid-template-columns: 1fr 1fr;
+    display: grid; grid-template-columns: repeat(3, 1fr);
     padding-bottom: env(safe-area-inset-bottom);
     background: var(--paper); border-top: 1px solid var(--ink);
 }
 .bar a { display: flex; align-items: center; justify-content: center; gap: 12px; height: var(--bar); font-weight: 600; text-decoration: none; }
 .bar .reserve { background: var(--ochre); color: var(--black); }
-.bar .reserve::before { content: ""; width: 32px; height: 32px; background: var(--black); mask: url(../../images/chapa/chapa.svg) center / contain; }
-.bar .reserve:hover::before, .bar .reserve:active::before { animation: pop calc(var(--frame) * 6) steps(6); }
+.bar .whatsapp svg { width: 32px; height: 32px; fill: currentColor; }
 .bar [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
 /* ---------- la chapa: interruptor día / noche ---------- */
@@ -149,17 +148,26 @@ h1, h2, .headline {
 .moth { display: none; left: 22%; top: 37%; width: 4px; height: 3px; border-radius: 50%; background: #fff; }
 
 /* única excepción a la tinta ocre: rojo y azul de neón americano, por encima de la trama */
-.neon { --red: #ff2e43; --blue: #2f8bff; position: absolute; z-index: 2; left: 5%; top: 2%; width: 36%; overflow: visible; }
+.neon { position: absolute; z-index: 2; left: 5%; top: 2%; width: 27.75%; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .neon[hidden] { display: none; }
-.neon .chain { fill: none; stroke: #8b8d91; stroke-width: 3; stroke-dasharray: 5 3; }
-.neon .board { fill: #050505; stroke: #3a3c41; stroke-width: 2; }
-.tube { fill: none; stroke: #2c2d30; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
-.ring { stroke-width: 4; }
-.neon .open, .neon .closed { display: none; }
-.is-open .open, .is-closed .closed { display: inline; stroke: #ffc2c8; filter: drop-shadow(0 0 2px var(--red)) drop-shadow(0 0 5px var(--red)) drop-shadow(0 0 16px var(--red)); }
-.is-closed .closed { stroke-width: 5; }
-.is-open .ring { stroke: #cfe4ff; filter: drop-shadow(0 0 2px var(--blue)) drop-shadow(0 0 6px var(--blue)) drop-shadow(0 0 20px var(--blue)); }
-.is-closed .ring { stroke: #1d4f91; }
+.neon .shadow { fill: #000; opacity: .7; filter: blur(6px); }
+.neon .screws { fill: #6b6e74; stroke: #17181a; }
+.neon .wire { stroke: #000; stroke-width: 2.5; }
+.neon .clips { fill: #7d8087; stroke: #0b0c0d; stroke-width: .8; }
+.neon .caps { stroke: #050505; stroke-width: 6.5; stroke-linecap: butt; }
+.neon .glass { stroke: #35414f; stroke-width: 4; }
+
+/* cada tubo encendido: luz en la pared, halo, gas de color y núcleo casi blanco */
+.lit { --gas: #ff2e43; --core: #ffe3dd; display: none; }
+.lit.ring { --gas: #2f8bff; --core: #e2f0ff; }
+.is-open .open, .is-open .ring, .is-closed .closed { display: inline; }
+.lit :is(.haze, .halo, .gas) { stroke: var(--gas); }
+.lit .haze { stroke-width: 12; opacity: .4; filter: blur(9px); }
+.lit .halo { stroke-width: 9; opacity: .75; filter: blur(3px); }
+.lit .gas { stroke-width: 6; }
+.lit .core { stroke: var(--core); stroke-width: 2.6; }
+.lit.ring .gas { stroke-width: 4.4; }
+.lit.ring .core { stroke-width: 1.7; }
 
 .drawing { width: min(100%, 520px); margin-inline: auto; overflow: visible; }
 
@@ -250,6 +258,7 @@ h1, h2, .headline {
     .cap { width: 56px; }
     .bar { position: fixed; inset: 0 var(--gutter) auto auto; grid-template-columns: 110px 210px; height: calc(var(--head) - 1px); border: 0; padding: 0; }
     .bar a { height: 100%; }
+    .bar .whatsapp { display: none; }
     .bulletin { bottom: 0; }
 
     .ad { min-height: calc(100svh - var(--head)); grid-template-columns: 1fr 1fr; align-items: center; gap: 64px; }
@@ -300,7 +309,7 @@ h1, h2, .headline {
 .film .moth { display: block; animation: moth 3.1s steps(24) infinite; }
 .film .moth:nth-of-type(2) { animation: moth 4.3s steps(30) -1s infinite reverse; }
 .film .moth:nth-of-type(3) { animation: moth 5.7s steps(36) -3s infinite; scale: .7; }
-.film .is-open .tube { animation: ignite 9s steps(1) infinite; }
+.film .is-open .lit { animation: ignite 9s steps(1) infinite; }
 .film .is-open .ring { animation-delay: .35s; }
 .film .is-closed .closed { animation: buzz 5s steps(1) infinite; }
 
@@ -332,7 +341,6 @@ h1, h2, .headline {
 @keyframes moth { 0%, 100% { transform: translate(-26px, 8px); } 15% { transform: translate(4px, -34px); } 32% { transform: translate(38px, -6px); } 48% { transform: translate(10px, 26px); } 63% { transform: translate(-40px, -18px); } 80% { transform: translate(22px, -22px); } }
 @keyframes ignite { 0% { opacity: .15; } 2% { opacity: 1; } 3% { opacity: .2; } 5% { opacity: 1; } 6% { opacity: .5; } 7%, 100% { opacity: 1; } 61% { opacity: .75; } 62% { opacity: 1; } }
 @keyframes buzz { 0%, 100% { opacity: .9; } 30% { opacity: .35; } 32% { opacity: .9; } 34% { opacity: .5; } 37% { opacity: .9; } 78% { opacity: .6; } 80% { opacity: .9; } }
-@keyframes pop { 0% { transform: none; } 50% { transform: translateY(-14px) rotate(160deg); } 100% { transform: rotate(360deg); } }
 @keyframes boil { 0% { filter: url(#boil-1); } 33% { filter: url(#boil-2); } 66% { filter: url(#boil-3); } }
 @keyframes flip {
     0%, 34% { transform: none; }
@@ -362,5 +370,4 @@ h1, h2, .headline {
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .cap span { transition: none; }
-    .bar .reserve::before { animation: none !important; }
 }

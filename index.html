@@ -100,6 +100,7 @@
 
     <nav class="bar">
         <a href="./menu.html" data-i18n="menu-title">Carta</a>
+        <a class="whatsapp" href="https://wa.me/+34607385947" aria-label="WhatsApp"><svg aria-hidden="true"><use href="./images/chapa/iconos.svg#whatsapp-logo"/></svg></a>
         <a class="reserve" href="./reservas.html"><span data-i18n="reserve-short">Reservar</span></a>
     </nav>
 
@@ -113,9 +114,8 @@
                         <span class="day"><img src="./images/chapa/logo-black.png" alt="" width="640" height="640"></span>
                         <span class="night"><img src="./images/chapa/logo-white.png" alt="" width="640" height="640"></span>
                     </button>
-                    <span class="hint" data-i18n="cap-hint">Dele la vuelta</span>
                 </div>
-                <h2 class="headline" data-i18n="ad-cap" data-set="word">Una tasca con mucha tapa.</h2>
+                <h2 class="headline" data-i18n="ad-cap" data-set="word">Tu rincón familiar con muchas tapas.</h2>
                 <p data-i18n="ad-cap-text">Tapas y cocina canaria en El Sauzal, Tenerife. Desde 2001.</p>
             </div>
             <figure class="print develop door">
@@ -126,12 +126,37 @@
                     <div class="glow"></div>
                     <i class="moth"></i><i class="moth"></i><i class="moth"></i>
                 </div>
-                <svg class="neon" viewBox="0 0 220 130" role="img" hidden>
-                    <path class="chain" d="M50-200V30M170-200V30"/>
-                    <rect class="board" x="4" y="30" width="212" height="90" rx="26"/>
-                    <rect class="tube ring" x="13" y="39" width="194" height="72" rx="20"/>
-                    <g class="tube open"><path transform="translate(31 53)" d="M14 0C4 0 0 8 0 22s4 22 14 22 14-8 14-22S24 0 14 0z"/><path transform="translate(74 53)" d="M0 44V0h16a13 13 0 0 1 0 26H0"/><path transform="translate(117 53)" d="M24 0H0v44h24M0 22h19"/><path transform="translate(160 53)" d="M0 44V0l25 44V0"/></g>
-                    <g class="tube closed"><path transform="translate(22.0 53)" d="M26 9C24 3 19 0 14 0 4 0 0 8 0 22s4 22 14 22c5 0 10-3 12-9"/><path transform="translate(52.5 53)" d="M0 0v44h22"/><path transform="translate(83.0 53)" d="M14 0C4 0 0 8 0 22s4 22 14 22 14-8 14-22S24 0 14 0z"/><path transform="translate(113.5 53)" d="M25 8C23 2 18 0 13 0 5 0 1 4 1 11c0 13 24 9 24 22 0 7-5 11-12 11C6 44 1 42 0 36"/><path transform="translate(144.0 53)" d="M24 0H0v44h24M0 22h19"/><path transform="translate(174.5 53)" d="M0 0h10c11 0 16 8 16 22s-5 22-16 22H0z"/></g>
+                <svg class="neon" viewBox="0 0 240 150" role="img" hidden>
+                    <defs>
+                        <g id="neon-open"><g transform="translate(120 85) scale(1.06) translate(-110 -75)"><path transform="translate(31 53)" d="M14 0C4 0 0 8 0 22s4 22 14 22 14-8 14-22S24 0 14 0z"/><path transform="translate(74 53)" d="M0 44V0h16a13 13 0 0 1 0 26H0"/><path transform="translate(117 53)" d="M24 0H0v44h24M0 22h19"/><path transform="translate(160 53)" d="M0 44V0l25 44V0"/></g></g>
+                        <g id="neon-closed"><g transform="translate(120 85) scale(1.02) translate(-110 -75)"><path transform="translate(22.0 53)" d="M26 9C24 3 19 0 14 0 4 0 0 8 0 22s4 22 14 22c5 0 10-3 12-9"/><path transform="translate(52.5 53)" d="M0 0v44h22"/><path transform="translate(83.0 53)" d="M14 0C4 0 0 8 0 22s4 22 14 22 14-8 14-22S24 0 14 0z"/><path transform="translate(113.5 53)" d="M25 8C23 2 18 0 13 0 5 0 1 4 1 11c0 13 24 9 24 22 0 7-5 11-12 11C6 44 1 42 0 36"/><path transform="translate(144.0 53)" d="M24 0H0v44h24M0 22h19"/><path transform="translate(174.5 53)" d="M0 0h10c11 0 16 8 16 22s-5 22-16 22H0z"/></g></g>
+                        <path id="neon-ring" d="M108 134H38a20 20 0 0 1-20-20V56a20 20 0 0 1 20-20H202a20 20 0 0 1 20 20v58a20 20 0 0 1-20 20H132"/>
+                        <linearGradient id="neon-metal" x2=".25" y2="1"><stop stop-color="#2b2d31"/><stop offset=".45" stop-color="#121316"/><stop offset="1" stop-color="#08090a"/></linearGradient>
+                        <linearGradient id="neon-edge" x2="0" y2="1"><stop stop-color="#8d9096"/><stop offset=".3" stop-color="#3a3c41"/><stop offset="1" stop-color="#17181a"/></linearGradient>
+                        <radialGradient id="neon-red"><stop stop-color="#ff2e43" stop-opacity=".5"/><stop offset=".5" stop-color="#ff2e43" stop-opacity=".16"/><stop offset="1" stop-color="#ff2e43" stop-opacity="0"/></radialGradient>
+                        <radialGradient id="neon-blue"><stop stop-color="#2f8bff" stop-opacity=".4"/><stop offset="1" stop-color="#2f8bff" stop-opacity="0"/></radialGradient>
+                        <pattern id="neon-chain" width="8" height="14" patternUnits="userSpaceOnUse"><rect x="1.5" y="1" width="5" height="8.5" rx="2.5" fill="none" stroke="#9a9da3" stroke-width="1.4"/><path d="M4 7.5v7.5M4 0v2.5" stroke="#6b6e74" stroke-width="1.8" stroke-linecap="round"/></pattern>
+                    </defs>
+                    <path fill="url(#neon-chain)" d="M48-200h8V24h-8zM184-200h8V24h-8z"/>
+                    <rect class="shadow" x="6" y="26" width="236" height="130" rx="12"/>
+                    <rect x="2" y="20" width="236" height="130" rx="12" fill="url(#neon-metal)" stroke="url(#neon-edge)" stroke-width="2"/>
+                    <g class="screws"><g transform="translate(11 29) rotate(20)"><circle r="2.6"/><path d="M-1.8 0h3.6"/></g><g transform="translate(229 29) rotate(-50)"><circle r="2.6"/><path d="M-1.8 0h3.6"/></g><g transform="translate(11 141) rotate(75)"><circle r="2.6"/><path d="M-1.8 0h3.6"/></g><g transform="translate(229 141) rotate(10)"><circle r="2.6"/><path d="M-1.8 0h3.6"/></g></g>
+                    <path class="wire" d="M108 134c4 0 4 7 9 7h6c5 0 5-7 9-7"/>
+                    <use class="glass" href="#neon-ring"/>
+                    <g class="lit ring">
+                        <ellipse cx="120" cy="85" rx="190" ry="120" fill="url(#neon-blue)"/>
+                        <use class="haze" href="#neon-ring"/><use class="halo" href="#neon-ring"/><use class="gas" href="#neon-ring"/><use class="core" href="#neon-ring"/>
+                    </g>
+                    <g class="clips"><rect x="67.5" y="31.5" width="5" height="9" rx="1.5"/><rect x="167.5" y="31.5" width="5" height="9" rx="1.5"/><rect x="59.5" y="129.5" width="5" height="9" rx="1.5"/><rect x="175.5" y="129.5" width="5" height="9" rx="1.5"/><rect x="13.5" y="82.5" width="9" height="5" rx="1.5"/><rect x="217.5" y="82.5" width="9" height="5" rx="1.5"/></g>
+                    <path class="caps" d="M101 134h9M130 134h9"/>
+                    <g class="lit open">
+                        <ellipse cx="120" cy="88" rx="170" ry="105" fill="url(#neon-red)"/>
+                        <use class="haze" href="#neon-open"/><use class="halo" href="#neon-open"/><use class="gas" href="#neon-open"/><use class="core" href="#neon-open"/>
+                    </g>
+                    <g class="lit closed">
+                        <ellipse cx="120" cy="88" rx="170" ry="105" fill="url(#neon-red)"/>
+                        <use class="haze" href="#neon-closed"/><use class="halo" href="#neon-closed"/><use class="gas" href="#neon-closed"/><use class="core" href="#neon-closed"/>
+                    </g>
                 </svg>
             </figure>
         </section>
@@ -227,8 +252,8 @@
             </figure>
             <div class="copy">
                 <span class="stamp" data-i18n="stamp">Sábado y domingo, cerrado</span>
-                <h2 class="headline" data-i18n="ad-night" data-set="word">Cerramos sábados y domingos.</h2>
-                <p data-i18n="hours">Horario: De Lun-Vie, de 18:00 a 23:30. La cocina cierra a las 22:30.</p>
+                <h2 class="headline" data-i18n="ad-night" data-set="word">Horario: De Lun-Vie, de 18:00 a 23:30.</h2>
+                <p data-i18n="kitchen">La cocina cierra a las 22:30.</p>
             </div>
         </section>
 

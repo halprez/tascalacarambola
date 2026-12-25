@@ -104,7 +104,7 @@ h1, h2, .headline {
     background: var(--black); color: var(--white); border-top: 1px solid var(--ochre);
     font: 400 .875rem/1.5 "Plex Mono", monospace;
 }
-.bulletin:has([data-i18n="banner-message"]:empty) { display: none; }
+.bulletin:has(p:empty) { display: none; }
 .bulletin p { flex: 1; min-width: 0; overflow: hidden; }
 .bulletin strong { flex: none; padding: 2px 8px; background: var(--ochre); color: var(--black); font-weight: 500; }
 .tape span + span, .tape i { display: none; }
@@ -159,8 +159,9 @@ h1, h2, .headline {
 
 /* cada tubo encendido: luz en la pared, halo, gas de color y núcleo casi blanco */
 .lit { --gas: #ff2e43; --core: #ffe3dd; display: none; }
-.lit.ring { --gas: #2f8bff; --core: #e2f0ff; }
-.is-open .open, .is-open .ring, .is-closed .closed { display: inline; }
+.lit:is(.ring, .holiday) { --gas: #2f8bff; --core: #e2f0ff; }
+.is-open .open, .is-open .ring, .is-closed .closed, .is-holiday .holiday { display: inline; }
+.is-holiday .closed { transform: translateY(-14px); }
 .lit :is(.haze, .halo, .gas) { stroke: var(--gas); }
 .lit .haze { stroke-width: 12; opacity: .4; filter: blur(9px); }
 .lit .halo { stroke-width: 9; opacity: .75; filter: blur(3px); }
@@ -168,6 +169,9 @@ h1, h2, .headline {
 .lit .core { stroke: var(--core); stroke-width: 2.6; }
 .lit.ring .gas { stroke-width: 4.4; }
 .lit.ring .core { stroke-width: 1.7; }
+.lit.holiday .halo { stroke-width: 5; }
+.lit.holiday .gas { stroke-width: 3.6; }
+.lit.holiday .core { stroke-width: 1.8; }
 
 .drawing { width: min(100%, 520px); margin-inline: auto; overflow: visible; }
 

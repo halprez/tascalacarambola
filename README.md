@@ -26,6 +26,8 @@ Abrir <http://localhost:8000>.
 - **Textos del sitio (i18n):** editar `data/translations.json`. Cada clave tiene traducción `es/en/de`.
 - **Mensaje del banner (vacaciones, avisos):** editar la clave `banner-message` en `data/translations.json`. Si está vacía no se muestra.
 
+- **Neón OPEN / CLOSED de la portada:** editar `data/horario.json`. Lleva los días (1 = lunes), las horas y los cierres por vacaciones (`holidays`). Al anunciar vacaciones en `banner-message`, añadir también aquí las fechas.
+
 ## i18n
 
 Implementado en cliente con `data-i18n="<clave>"` en HTML. El idioma activo se guarda en `localStorage`. URL única para los tres idiomas.

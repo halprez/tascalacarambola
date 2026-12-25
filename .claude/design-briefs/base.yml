@@ -1,0 +1,63 @@
+# Brief de Tasca La Carambola — propuesta «La Chapa».
+# Lo ausente hereda de ~/.claude/design-system.yml.
+
+project:
+  name: "Tasca La Carambola"
+  url: "https://tascalacarambola.com"
+  audience: "vecinos y visitantes del norte de Tenerife, casi siempre desde el móvil"
+  one_liner: "Una tasca que se anuncia como una marca de los años 50"
+
+aesthetic:
+  family: "austere-philosophical"
+  concept: >
+    Cada pantalla es un anuncio de prensa de los 50-60: un titular, una imagen,
+    una línea y aire. Blanco y negro con una sola tinta, el ocre de la pared.
+    El logo es una chapa de botella: es el interruptor día/noche, numera los
+    platos y marca la reserva.
+
+color:
+  accent:
+    name: "ocre de la pared"
+    hex_light: "#f2b211"
+    hex_dark: "#f2b211"
+    note: "como fondo lleva texto negro; nunca es texto sobre papel claro"
+  exception: "el neón OPEN/CLOSED de la portada va en rojo #ff2e43 y azul #2f8bff"
+  neutrals_override: "neutral"
+
+typography:
+  headings: { family: "Fraunces", weights: [900], italic_allowed: false }
+  body: { family: "IBM Plex Sans", weights: [400, 600] }
+  mono: { family: "IBM Plex Mono", weights: [400, 500], usage_in_ui: true }
+  brand: { family: "Sacramento", note: "solo el nombre en la cabecera" }
+
+iconography:
+  set: "phosphor"
+
+motion_override:
+  policy: "cine antiguo"
+  rule: >
+    Excepción pedida por el usuario a la política «instant». Todo se mueve a
+    saltos de 12 fps (steps), nunca con curvas suaves: iris, grano, revelado
+    por puntos, sello, farol que parpadea.
+  required:
+    - "respetar prefers-reduced-motion"
+    - "botón «Parar la película» en el pie"
+    - "sin JS no se oculta ningún contenido"
+
+copy:
+  tone: "solemnidad de anuncio antiguo con retranca; de usted"
+  voice_examples:
+    - "Caña fresquita y buen trato."
+    - "Solomillo a la Cocacola. Sí, ha leído bien."
+    - "Cerramos sábados y domingos."
+  forbidden_local:
+    - "experiencia gastronómica"
+    - "afirmaciones que la tasca no pueda sostener"
+
+assets:
+  logo_light: "images/chapa/logo-black.png"
+  logo_dark: "images/chapa/logo-white.png"
+
+notes: |
+  Las fotos y vídeos de Pexels son ambiente: nunca junto al nombre de un plato
+  ni presentados como si fueran el local.

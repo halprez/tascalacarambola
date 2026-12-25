@@ -14,6 +14,14 @@
 
     <title>Reservas - La Carambola</title>
 
+    <script>
+        (root => {
+            root.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            const film = localStorage.getItem('film') || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on');
+            root.classList.toggle('film', film === 'on');
+        })(document.documentElement);
+    </script>
+    <link rel="preload" href="./assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./assets/css/main.css">
     <link rel="apple-touch-icon" sizes="180x180" href="./favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon/favicon-32x32.png">
@@ -31,100 +39,44 @@
     <meta name="twitter:title" content="Reservas - La Carambola">
     <meta name="twitter:description" content="Reservas de La Carambola">
     <meta name="twitter:image" content="https://tascalacarambola.com/images/og-image.jpg">
-
-    <style>
-        .reservit-container {
-            width: 100%;
-            min-height: calc(100vh - 60px);
-            padding: 20px;
-            box-sizing: border-box;
-        }
-
-        .content {
-            padding: 0 !important;
-            margin: 0 !important;
-        }
-
-        .post {
-            margin: 0 !important;
-            padding: 0 !important;
-        }
-    </style>
 </head>
 
 <body>
-    <div class="container">
-        <!-- Header -->
-        <header class="header">
-            <span class="header__inner">
-                <a href="./" style="text-decoration: none">
-                    <div class="logo">
-                        <p style="font-family: Lucida Sans">I</p>
-                        <span class="logo__cursor">
-                            <p>♥</p>
-                        </span>
-                        <span class="logo__text"></span>
-                        La Carambola
-                    </div>
-                </a>
+    <header class="header">
+        <a class="brand" href="./">La Carambola</a>
+        <div class="languages"></div>
+        <button type="button" class="cap" aria-label="Cambiar entre día y noche" data-i18n-label="theme-toggle">
+            <span class="day"><img src="./images/chapa/logo-black.png" alt="" width="640" height="640"></span>
+            <span class="night"><img src="./images/chapa/logo-white.png" alt="" width="640" height="640"></span>
+        </button>
+    </header>
 
-                <span class="header__right">
-                    <nav class="menu">
-                        <ul class="menu__inner">
-                            <li>
-                                <a href="./menu.html" data-i18n="menu-title">Menú</a>
-                            </li>
-                            <li>
-                                <a href="./reservas.html" class="active" data-i18n="reservations">Reservas</a>
-                            </li>
-                        </ul>
-                    </nav>
+    <nav class="bar">
+        <a href="./menu.html" data-i18n="menu-title">Carta</a>
+        <a class="reserve" href="./reservas.html" aria-current="page"><span data-i18n="reserve-short">Reservar</span></a>
+    </nav>
 
-                    <div id="language-switcher"></div>
-
-                    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
-                        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="5"></circle>
-                            <line x1="12" y1="1" x2="12" y2="3"></line>
-                            <line x1="12" y1="21" x2="12" y2="23"></line>
-                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                            <line x1="1" y1="12" x2="3" y2="12"></line>
-                            <line x1="21" y1="12" x2="23" y2="12"></line>
-                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                        </svg>
-                        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                        </svg>
-                    </button>
-
-                    <span class="menu-trigger">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                            <path d="M0 0h24v24H0z" fill="none" />
-                            <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
-                        </svg>
-                    </span>
-                </span>
-            </span>
-        </header>
-
-        <!-- Floating Logo -->
-        <div class="theme-logo theme-logo-rolling">
-            <img src="./images/logo-white.png" alt="La Carambola" class="logo-dark-theme">
-            <img src="./images/logo-black.png" alt="La Carambola" class="logo-light-theme">
+    <main class="page">
+        <h1 class="headline" data-i18n="book-headline" data-set="word">Recorte y venga a cenar.</h1>
+        <p class="lead" data-i18n="hours">Horario: De Lun-Vie, de 18:00 a 23:30. La cocina cierra a las 22:30.</p>
+        <div class="coupon">
+            <script src="https://app.reservit.co/widget.js" data-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0ZW5hbnRfaWQiOiI3NTY4MDhmYi1mYTJiLTQxODMtYmU5OC1jYmFiZGZmMDM0MWYiLCJzbHVnIjoidGFzY2EtbGEtY2FyYW1ib2xhIiwidHlwZSI6ImVtYmVkIn0.Ri8MnJk0VXeof7QGMiypLQ_7x7HO9dFxLScpkwXBVu0" defer></script>
         </div>
-
-        <!-- Main Content -->
-        <div class="content">
-            <main class="post">
-                <h1 class="visually-hidden" data-i18n="reservations">Reservas</h1>
-                <div class="reservit-container">
-                    <script src="https://app.reservit.co/widget.js" data-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0ZW5hbnRfaWQiOiI3NTY4MDhmYi1mYTJiLTQxODMtYmU5OC1jYmFiZGZmMDM0MWYiLCJzbHVnIjoidGFzY2EtbGEtY2FyYW1ib2xhIiwidHlwZSI6ImVtYmVkIn0.Ri8MnJk0VXeof7QGMiypLQ_7x7HO9dFxLScpkwXBVu0" defer></script>
-                </div>
-            </main>
+        <p class="coupon-note" data-i18n="coupon-note">Cupón válido sin tijeras.</p>
+        <div class="contact-lines">
+            <p data-i18n="book-alternative">¿Prefiere hablar con alguien?</p>
+            <a class="link" href="https://wa.me/+34607385947">WhatsApp</a>
+            <a class="link" href="tel:+34607385947">+34 607 385 947</a>
         </div>
-    </div>
+    </main>
+
+    <footer class="footer">
+        <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">© 2025 Tasca La Carambola</a>
+        <a href="./aviso-legal.html">Aviso Legal</a>
+        <a href="./politica-privacidad.html">Política de privacidad</a>
+        <a href="./faq.html" data-i18n="faq-link">Preguntas frecuentes</a>
+        <button type="button" class="film-toggle">Parar la película</button>
+    </footer>
 
     <script src="./assets/js/main.js"></script>
 </body>

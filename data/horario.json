@@ -3,6 +3,7 @@
     "weekdays": [1, 2, 3, 4, 5],
     "opens": "18:00",
     "closes": "23:30",
+    "noticeDays": 14,
     "holidays": [
         { "from": "2026-12-24", "to": "2027-01-07" }
     ]

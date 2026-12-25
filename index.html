@@ -130,6 +130,7 @@
                     <defs>
                         <g id="neon-open"><g transform="translate(120 85) scale(1.06) translate(-110 -75)"><path transform="translate(31 53)" d="M14 0C4 0 0 8 0 22s4 22 14 22 14-8 14-22S24 0 14 0z"/><path transform="translate(74 53)" d="M0 44V0h16a13 13 0 0 1 0 26H0"/><path transform="translate(117 53)" d="M24 0H0v44h24M0 22h19"/><path transform="translate(160 53)" d="M0 44V0l25 44V0"/></g></g>
                         <g id="neon-closed"><g transform="translate(120 85) scale(1.02) translate(-110 -75)"><path transform="translate(22.0 53)" d="M26 9C24 3 19 0 14 0 4 0 0 8 0 22s4 22 14 22c5 0 10-3 12-9"/><path transform="translate(52.5 53)" d="M0 0v44h22"/><path transform="translate(83.0 53)" d="M14 0C4 0 0 8 0 22s4 22 14 22 14-8 14-22S24 0 14 0z"/><path transform="translate(113.5 53)" d="M25 8C23 2 18 0 13 0 5 0 1 4 1 11c0 13 24 9 24 22 0 7-5 11-12 11C6 44 1 42 0 36"/><path transform="translate(144.0 53)" d="M24 0H0v44h24M0 22h19"/><path transform="translate(174.5 53)" d="M0 0h10c11 0 16 8 16 22s-5 22-16 22H0z"/></g></g>
+                        <g id="neon-holidays"><g transform="translate(34.0 104) scale(0.983)"><path transform="translate(0)" d="M11 0H0v18M0 9h8"/><path transform="translate(16.5)" d="M6 0C1.5 0 0 3 0 9s1.5 9 6 9 6-3 6-9-1.5-9-6-9z"/><path transform="translate(34.0)" d="M0 18V0h6a5 5 0 0 1 0 10H0M6 10l5 8"/><path transform="translate(58.5)" d="M0 0v18M11 0v18M0 9h11"/><path transform="translate(75.0)" d="M6 0C1.5 0 0 3 0 9s1.5 9 6 9 6-3 6-9-1.5-9-6-9z"/><path transform="translate(92.5)" d="M0 0v18h9"/><path transform="translate(107.0)" d="M0 0v18"/><path transform="translate(112.5)" d="M0 0h4c5 0 7 3 7 9s-2 9-7 9H0z"/><path transform="translate(129.0)" d="M0 18L6 0l6 18M2 12h8"/><path transform="translate(146.5)" d="M0 0l6 9 6-9M6 9v9"/><path transform="translate(164.0)" d="M11 3C10 1 8 0 6 0 2 0 .5 2 .5 4.5c0 5 10.5 4 10.5 9 0 3-2 4.5-5.5 4.5C3 18 1 17 0 15"/></g></g>
                         <path id="neon-ring" d="M108 134H38a20 20 0 0 1-20-20V56a20 20 0 0 1 20-20H202a20 20 0 0 1 20 20v58a20 20 0 0 1-20 20H132"/>
                         <linearGradient id="neon-metal" x2=".25" y2="1"><stop stop-color="#2b2d31"/><stop offset=".45" stop-color="#121316"/><stop offset="1" stop-color="#08090a"/></linearGradient>
                         <linearGradient id="neon-edge" x2="0" y2="1"><stop stop-color="#8d9096"/><stop offset=".3" stop-color="#3a3c41"/><stop offset="1" stop-color="#17181a"/></linearGradient>
@@ -157,6 +158,7 @@
                         <ellipse cx="120" cy="88" rx="170" ry="105" fill="url(#neon-red)"/>
                         <use class="haze" href="#neon-closed"/><use class="halo" href="#neon-closed"/><use class="gas" href="#neon-closed"/><use class="core" href="#neon-closed"/>
                     </g>
+                    <g class="lit holiday"><use class="halo" href="#neon-holidays"/><use class="gas" href="#neon-holidays"/><use class="core" href="#neon-holidays"/></g>
                 </svg>
             </figure>
         </section>
@@ -313,7 +315,7 @@
 
     <aside class="bulletin">
         <strong data-i18n="bulletin">Última hora</strong>
-        <p data-i18n="banner-message" data-set="ticker"></p>
+        <p data-set="ticker"></p>
     </aside>
 
     <script src="./assets/js/main.js"></script>

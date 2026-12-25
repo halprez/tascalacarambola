@@ -5,6 +5,7 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 let translations = {};
 let menu = [];
+let schedule = null;
 let language = initialLanguage();
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -12,8 +13,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     setupLanguageSwitcher();
     setupFilmToggle();
     setupVideos();
+    [translations, menu, schedule] = await Promise.all([loadTranslations(), loadMenu(), loadSchedule()]);
     setupNeon();
-    [translations, menu] = await Promise.all([loadTranslations(), loadMenu()]);
     setLanguage(language);
     revealOnSight();
 });
@@ -59,6 +60,7 @@ function setLanguage(next) {
         image.alt = translate(image.dataset.i18nAlt) || image.alt;
     });
     labelNeon();
+    renderBulletin();
     document.querySelectorAll('[data-language]').forEach(button => {
         button.setAttribute('aria-pressed', String(button.dataset.language === next));
     });
@@ -182,43 +184,89 @@ function revealOnSight() {
 
 /* ---------- neón: abierto o cerrado ---------- */
 
-async function setupNeon() {
+function setupNeon() {
     const scene = document.querySelector('.door');
-    if (!scene) return;
-    try {
-        const schedule = await (await fetch('./data/horario.json')).json();
-        const update = () => {
-            const open = isOpen(schedule, new Date());
-            scene.classList.toggle('is-open', open);
-            scene.classList.toggle('is-closed', !open);
-            scene.querySelector('.neon').removeAttribute('hidden');
-            labelNeon();
-        };
-        update();
-        setInterval(update, 60_000);
-    } catch (error) {
-        console.error('Error loading opening hours:', error); // sin horario fiable, el neón no se enseña
-    }
+    if (!scene || !schedule) return; // sin horario fiable, el neón no se enseña
+    const update = () => {
+        const now = localTime(schedule.timezone, new Date());
+        const open = isOpen(schedule, now);
+        scene.classList.toggle('is-open', open);
+        scene.classList.toggle('is-closed', !open);
+        scene.classList.toggle('is-holiday', isHoliday(schedule, now.date));
+        scene.querySelector('.neon').removeAttribute('hidden');
+        labelNeon();
+    };
+    update();
+    setInterval(update, 60_000);
 }
 
 function labelNeon() {
     const scene = document.querySelector('.door');
-    const label = scene && translate(scene.classList.contains('is-open') ? 'open-now' : 'closed-now');
+    if (!scene) return;
+    const state = ['is-open', 'is-holiday'].find(name => scene.classList.contains(name));
+    const label = translate({ 'is-open': 'open-now', 'is-holiday': 'closed-holidays' }[state] ?? 'closed-now');
     if (label) scene.querySelector('.neon').setAttribute('aria-label', label);
 }
 
+/* ---------- horario y vacaciones: data/horario.json ---------- */
+
+async function loadSchedule() {
+    try {
+        return await (await fetch('./data/horario.json')).json();
+    } catch (error) {
+        console.error('Error loading opening hours:', error);
+        return null;
+    }
+}
+
 // Siempre en hora canaria, esté donde esté quien mira la web.
-function isOpen({ timezone, weekdays, opens, closes, holidays }, now) {
+function localTime(timezone, now) {
     const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
         timeZone: timezone, hourCycle: 'h23',
         year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'
     }).formatToParts(now).map(({ type, value }) => [type, value]));
-    const date = `${parts.year}-${parts.month}-${parts.day}`;
-    const time = `${parts.hour}:${parts.minute}`;
+    return { date: `${parts.year}-${parts.month}-${parts.day}`, time: `${parts.hour}:${parts.minute}` };
+}
 
-    return weekdays.includes(new Date(date).getUTCDay())
-        && time >= opens && time < closes
-        && !holidays.some(({ from, to }) => date >= from && date <= to);
+function addDays(date, days) {
+    const day = new Date(date);
+    day.setUTCDate(day.getUTCDate() + days);
+    return day.toISOString().slice(0, 10);
+}
+
+function isHoliday({ holidays }, date) {
+    return holidays.some(({ from, to }) => date >= from && date <= to);
+}
+
+function isWorkingDay(schedule, date) {
+    return schedule.weekdays.includes(new Date(date).getUTCDay()) && !isHoliday(schedule, date);
+}
+
+function isOpen(schedule, { date, time }) {
+    return isWorkingDay(schedule, date) && time >= schedule.opens && time < schedule.closes;
+}
+
+function reopeningDay(schedule, { to }) {
+    let day = addDays(to, 1);
+    while (!isWorkingDay(schedule, day)) day = addDays(day, 1);
+    return day;
+}
+
+function holidayNotice(schedule, today) {
+    const next = schedule.holidays.find(({ from, to }) => today >= addDays(from, -schedule.noticeDays) && today <= to);
+    if (!next) return '';
+    const spell = date => new Intl.DateTimeFormat(language, { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(date));
+    return translate('holiday-notice')
+        .replace('{from}', spell(next.from))
+        .replace('{to}', spell(next.to))
+        .replace('{back}', spell(reopeningDay(schedule, next)));
+}
+
+function renderBulletin() {
+    const bulletin = document.querySelector('.bulletin p');
+    if (!bulletin) return;
+    const holidays = schedule && holidayNotice(schedule, localTime(schedule.timezone, new Date()).date);
+    setText(bulletin, [translate('banner-message'), holidays].filter(Boolean).join('   ·   '));
 }
 
 /* ---------- carta ---------- */

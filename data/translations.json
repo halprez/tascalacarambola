@@ -16,9 +16,14 @@
             "de": "Öffnungszeiten: Mo-Fr, 18:00 bis 23:30 Uhr. Küche schließt um 22:30 Uhr."
         },
         "banner-message": {
-            "es": "Cerramos por vacaciones de Navidad del 24 de diciembre al 7 de enero. Volvemos el 8 de enero. ¡Feliz 2027!",
-            "en": "Closed for Christmas holidays from December 24 to January 7. We're back on January 8. Happy 2027!",
-            "de": "Vom 24. Dezember bis 7. Januar wegen Weihnachtsferien geschlossen. Ab 8. Januar sind wir wieder da. Frohes 2027!"
+            "es": "",
+            "en": "",
+            "de": ""
+        },
+        "holiday-notice": {
+            "es": "Cerramos por vacaciones del {from} al {to}. Volvemos el {back}.",
+            "en": "Closed for holidays from {from} to {to}. We're back on {back}.",
+            "de": "Vom {from} bis {to} haben wir Urlaub. Ab {back} sind wir wieder da."
         },
         "menu-title": {
             "es": "Carta",
@@ -254,6 +259,11 @@
             "es": "Letrero de neón: cerrado ahora",
             "en": "Neon sign: closed now",
             "de": "Neonschild: jetzt geschlossen"
+        },
+        "closed-holidays": {
+            "es": "Letrero de neón: cerrado por vacaciones",
+            "en": "Neon sign: closed for holidays",
+            "de": "Neonschild: wegen Urlaub geschlossen"
         },
         "map-alt": {
             "es": "Mapa dibujado de la zona: cómo llegar con Google Maps",

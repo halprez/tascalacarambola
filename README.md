@@ -24,9 +24,9 @@ Abrir <http://localhost:8000>.
 
 - **Menú (precios, platos):** editar `data/menu.csv`. Columnas: `id, category_es, category_en, category_de, name_es, name_en, name_de, price1, price2, price3`.
 - **Textos del sitio (i18n):** editar `data/translations.json`. Cada clave tiene traducción `es/en/de`.
-- **Mensaje del banner (vacaciones, avisos):** editar la clave `banner-message` en `data/translations.json`. Si está vacía no se muestra.
-
-- **Neón OPEN / CLOSED de la portada:** editar `data/horario.json`. Lleva los días (1 = lunes), las horas y los cierres por vacaciones (`holidays`). Al anunciar vacaciones en `banner-message`, añadir también aquí las fechas.
+- **Vacaciones:** editar `holidays` en [`data/horario.json`](https://github.com/halprez/tascalacarambola/edit/tlc3.0/data/horario.json): `{ "from": "2026-12-24", "to": "2027-01-07" }`, ambos días incluidos. Se pueden poner varias, separadas por comas. Con eso el neón dice CLOSED FOR HOLIDAYS esos días, y el aviso del pie sale solo desde `noticeDays` días antes, en los tres idiomas, y se quita al acabar.
+- **Horario del neón:** en el mismo fichero, los días (1 = lunes) y las horas.
+- **Otros avisos en el pie:** clave `banner-message` en `data/translations.json`. Si está vacía y no hay vacaciones cerca, no se muestra.
 
 ## i18n
 

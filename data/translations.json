@@ -130,15 +130,10 @@
             "en": "Switch between day and night",
             "de": "Zwischen Tag und Nacht wechseln"
         },
-        "cap-hint": {
-            "es": "Dele la vuelta",
-            "en": "Flip the cap",
-            "de": "Einmal umdrehen"
-        },
         "ad-cap": {
-            "es": "Una tasca con mucha tapa.",
-            "en": "A tapas bar that never lost its cap.",
-            "de": "Eine Tasca mit Deckel drauf."
+            "es": "Tu rincón familiar con muchas tapas.",
+            "en": "Your family corner with plenty of tapas.",
+            "de": "Deine familiäre Ecke mit vielen Tapas."
         },
         "ad-cap-text": {
             "es": "Tapas y cocina canaria en El Sauzal, Tenerife. Desde 2001.",
@@ -186,9 +181,9 @@
             "de": "Samstag und Sonntag zu"
         },
         "ad-night": {
-            "es": "Cerramos sábados y domingos.",
-            "en": "We close at weekends.",
-            "de": "Am Wochenende zu."
+            "es": "Horario: De Lun-Vie, de 18:00 a 23:30.",
+            "en": "Opening Hours: Mon-Fri, 6pm to 11:30pm.",
+            "de": "Geöffnet: Mo-Fr, 18:00 bis 23:30 Uhr."
         },
         "ad-lamp": {
             "es": "Busque el farol.",
@@ -284,6 +279,11 @@
             "es": "Una tortilla dando la vuelta en el aire sobre la sartén",
             "en": "An omelette flipping in the air above the pan",
             "de": "Eine Tortilla wird über der Pfanne in der Luft gewendet"
+        },
+        "kitchen": {
+            "es": "La cocina cierra a las 22:30.",
+            "en": "Kitchen closes at 10:30pm.",
+            "de": "Küche schließt um 22:30 Uhr."
         }
     },
     "notes": "Edit the translations above to change any static text on the site. These strings are used in assets/js/main.js in the getTranslation() function."

@@ -15,6 +15,14 @@
 
     <title>Tasca La Carambola — Restaurante de tapas en El Sauzal, Tenerife</title>
 
+    <script>
+        (root => {
+            root.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            const film = localStorage.getItem('film') || (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on');
+            root.classList.toggle('film', film === 'on');
+        })(document.documentElement);
+    </script>
+    <link rel="preload" href="./assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./assets/css/main.css">
     <link rel="apple-touch-icon" sizes="180x180" href="./favicon/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="./favicon/favicon-32x32.png">
@@ -74,160 +82,214 @@
     </script>
 </head>
 
-<body class="home">
-    <div class="container">
-        <!-- Header -->
-        <header class="header">
-            <span class="header__inner">
-                <a href="./" style="text-decoration: none">
-                    <div class="logo">
-                        <p style="font-family: Lucida Sans">I</p>
-                        <span class="logo__cursor">
-                            <p>♥</p>
-                        </span>
-                        <span class="logo__text"></span>
-                        La Carambola
-                    </div>
-                </a>
+<body>
+    <div class="iris"></div>
+    <script>
+        if (sessionStorage.getItem('iris')) document.querySelector('.iris').remove();
+        sessionStorage.setItem('iris', 'visto');
+    </script>
 
-                <span class="header__right">
-                    <nav class="menu">
-                        <ul class="menu__inner">
-                            <li>
-                                <a href="./menu.html" data-i18n="menu-title">Menú</a>
-                            </li>
-                            <li>
-                                <a href="./reservas.html" data-i18n="reservations">Reservas</a>
-                            </li>
-                        </ul>
-                    </nav>
+    <header class="header">
+        <a class="brand" href="./">La Carambola</a>
+        <div class="languages"></div>
+        <button type="button" class="cap" aria-label="Cambiar entre día y noche" data-i18n-label="theme-toggle">
+            <span class="day"><img src="./images/chapa/logo-black.png" alt="" width="640" height="640"></span>
+            <span class="night"><img src="./images/chapa/logo-white.png" alt="" width="640" height="640"></span>
+        </button>
+    </header>
 
-                    <div id="language-switcher"></div>
+    <nav class="bar">
+        <a href="./menu.html" data-i18n="menu-title">Carta</a>
+        <a class="reserve" href="./reservas.html"><span data-i18n="reserve-short">Reservar</span></a>
+    </nav>
 
-                    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
-                        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="5"></circle>
-                            <line x1="12" y1="1" x2="12" y2="3"></line>
-                            <line x1="12" y1="21" x2="12" y2="23"></line>
-                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                            <line x1="1" y1="12" x2="3" y2="12"></line>
-                            <line x1="21" y1="12" x2="23" y2="12"></line>
-                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                        </svg>
-                        <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
-                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                        </svg>
+    <main>
+        <h1 class="visually-hidden" data-i18n="hero-h1">Tasca La Carambola — Restaurante en El Sauzal, Tenerife</h1>
+
+        <section class="ad ad-cap">
+            <div class="copy">
+                <div class="lid">
+                    <button type="button" class="cap" aria-label="Cambiar entre día y noche" data-i18n-label="theme-toggle">
+                        <span class="day"><img src="./images/chapa/logo-black.png" alt="" width="640" height="640"></span>
+                        <span class="night"><img src="./images/chapa/logo-white.png" alt="" width="640" height="640"></span>
                     </button>
-
-                    <span class="menu-trigger">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                            <path d="M0 0h24v24H0z" fill="none" />
-                            <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z" />
-                        </svg>
-                    </span>
-                </span>
-            </span>
-        </header>
-
-        <!-- Floating Logo -->
-        <div class="theme-logo theme-logo-landing">
-            <img src="./images/logo-white.png" alt="La Carambola" class="logo-dark-theme">
-            <img src="./images/logo-black.png" alt="La Carambola" class="logo-light-theme">
-        </div>
-
-        <!-- Main Content -->
-        <div class="content">
-            <main>
-                <h1 class="visually-hidden" data-i18n="hero-h1">Tasca La Carambola — Restaurante en El Sauzal, Tenerife</h1>
-                <p class="hours-line" data-i18n="hours">Horario: De Lun-Vie, de 18:00 a 23:30. La cocina cierra a
-                    las 22:30.</p>
-
-                <p class="banner" data-i18n="banner-message"></p>
-
-                <div class="reserve-block">
-                    <p class="reserve-label" data-i18n="reserve-button">Reserva tu mesa</p>
-                    <div class="reserve-actions">
-                        <a href="./reservas.html" title="Reservas" aria-label="Reservas online">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"
-                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                                <line x1="16" y1="2" x2="16" y2="6"></line>
-                                <line x1="8" y1="2" x2="8" y2="6"></line>
-                                <line x1="3" y1="10" x2="21" y2="10"></line>
-                            </svg>
-                        </a>
-                        <a href="https://wa.me/+34607385947" title="WhatsApp" aria-label="Reservar por WhatsApp">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24"
-                                fill="currentColor" stroke="none" stroke-width="1" stroke-linecap="round"
-                                stroke-linejoin="round">
-                                <path
-                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
-                            </svg>
-                        </a>
-                    </div>
+                    <span class="hint" data-i18n="cap-hint">Dele la vuelta</span>
                 </div>
-
-                <p data-i18n="contact">Contáctanos:</p>
-                <div class="social-icons">
-                    &nbsp;
-                    <a href="tel:+34607385947" title="Phone"><svg xmlns="http://www.w3.org/2000/svg" width="20"
-                            height="20" fill="currentcolor" class="bi bi-telephone" viewBox="0 0 16 16">
-                            <path
-                                d="M3.654 1.328a.678.678.0 00-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568.0 004.168 6.608 17.569 17.569.0 006.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678.0 00-.063-1.015l-2.307-1.794a.678.678.0 00-.58-.122l-2.19.547a1.745 1.745.0 01-1.657-.459L5.482 8.062a1.745 1.745.0 01-.46-1.657l.548-2.19a.678.678.0 00-.122-.58L3.654 1.328zM1.884.511a1.745 1.745.0 012.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678.0 00.178.643l2.457 2.457a.678.678.0 00.644.178l2.189-.547a1.745 1.745.0 011.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634.0 01-7.01-4.42A18.634 18.634.0 01.148 4.422c-.362-1.03-.037-2.137.703-2.877L1.885.511z">
-                            </path>
-                        </svg></a>
-                    &nbsp;&nbsp;
-                    <a href="https://instagram.com/tascalacarambola" title="Instagram"><svg
-                            xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                            <line x1="17.5" y1="6.5" x2="17.5" y2="6.5"></line>
-                        </svg></a>
-                    &nbsp;&nbsp;
-                    <a href="mailto:tascalacarambola@gmail.com" title="Email"><svg xmlns="http://www.w3.org/2000/svg"
-                            width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
-                            </path>
-                            <polyline points="22,6 12,13 2,6"></polyline>
-                        </svg></a>
-                    &nbsp;
-                </div>
-
-                <a class="location" href="https://goo.gl/maps/wRXkE8eQZwrQahjSA " target="_blank"> Calle Las
-                    Macetas, 8. El Sauzal, Tenerife, Islas Canarias. </a>
-            </main>
-        </div>
-
-        <!-- Footer -->
-        <footer class="footer">
-            <div class="footer__inner">
-                <div class="footer__content">
-                    <span>
-                        <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">© 2025
-                            Tasca La Carambola</a>
-                    </span>
-                    <span>
-                        <a href="./aviso-legal.html">Aviso Legal</a>
-                    </span>
-                    <span>
-                        <a href="./politica-privacidad.html">Política de privacidad</a>
-                    </span>
-                    <span>
-                        <a href="./faq.html" data-i18n="faq-link">Preguntas frecuentes</a>
-                    </span>
-                </div>
+                <h2 class="headline" data-i18n="ad-cap" data-set="word">Una tasca con mucha tapa.</h2>
+                <p data-i18n="ad-cap-text">Tapas y cocina canaria en El Sauzal, Tenerife. Desde 2001.</p>
             </div>
-        </footer>
-    </div>
+            <figure class="print develop door">
+                <div class="scene">
+                    <img src="./images/chapa/noche.jpg" alt="La puerta de la tasca de noche, con el farol encendido" data-i18n-alt="facade-alt" width="920" height="1150">
+                    <img class="leaves" src="./images/chapa/noche.jpg" alt="" width="920" height="1150">
+                    <div class="indoors"></div>
+                    <div class="glow"></div>
+                    <i class="moth"></i><i class="moth"></i><i class="moth"></i>
+                </div>
+                <svg class="neon" viewBox="0 0 220 130" role="img" hidden>
+                    <path class="chain" d="M50-200V30M170-200V30"/>
+                    <rect class="board" x="4" y="30" width="212" height="90" rx="26"/>
+                    <rect class="tube ring" x="13" y="39" width="194" height="72" rx="20"/>
+                    <g class="tube open"><path transform="translate(31 53)" d="M14 0C4 0 0 8 0 22s4 22 14 22 14-8 14-22S24 0 14 0z"/><path transform="translate(74 53)" d="M0 44V0h16a13 13 0 0 1 0 26H0"/><path transform="translate(117 53)" d="M24 0H0v44h24M0 22h19"/><path transform="translate(160 53)" d="M0 44V0l25 44V0"/></g>
+                    <g class="tube closed"><path transform="translate(22.0 53)" d="M26 9C24 3 19 0 14 0 4 0 0 8 0 22s4 22 14 22c5 0 10-3 12-9"/><path transform="translate(52.5 53)" d="M0 0v44h22"/><path transform="translate(83.0 53)" d="M14 0C4 0 0 8 0 22s4 22 14 22 14-8 14-22S24 0 14 0z"/><path transform="translate(113.5 53)" d="M25 8C23 2 18 0 13 0 5 0 1 4 1 11c0 13 24 9 24 22 0 7-5 11-12 11C6 44 1 42 0 36"/><path transform="translate(144.0 53)" d="M24 0H0v44h24M0 22h19"/><path transform="translate(174.5 53)" d="M0 0h10c11 0 16 8 16 22s-5 22-16 22H0z"/></g>
+                </svg>
+            </figure>
+        </section>
+
+        <section class="ad ad-tortilla">
+            <svg class="drawing" viewBox="0 0 520 500" role="img" aria-label="Una tortilla dando la vuelta en el aire sobre la sartén" data-i18n-label="tortilla-alt">
+                <g class="boil">
+                    <g class="toss">
+                        <path fill="#111214" stroke="currentColor" stroke-width="5" stroke-linejoin="round" d="M366 372l132-34c14-4 22 16 8 22l-134 44z"/>
+                        <ellipse cx="206" cy="340" rx="176" ry="42" fill="#111214" stroke="currentColor" stroke-width="7"/>
+                    </g>
+                    <g transform="translate(206 326)"><g class="tortilla" stroke="#111214" stroke-linejoin="round">
+                        <path fill="#f2b211" stroke-width="8" d="M-146-14v32c0 21 65 38 146 38s146-17 146-38v-32z"/>
+                        <g fill="#f6f6f4" stroke-width="4"><path d="M-112 22c8-8 28-4 32 8-10 4-26 0-32-8zM-52 34c10-10 34-8 38 4-12 5-30 4-38-4zM22 38c6-10 30-14 38-4-8 8-26 10-38 4zM84 28c4-10 22-18 32-10-4 10-20 14-32 10z"/></g>
+                        <ellipse cy="-14" rx="146" ry="38" fill="#f2b211" stroke-width="8"/>
+                        <g fill="#111214" stroke="none"><ellipse cx="-78" cy="-18" rx="24" ry="8"/><ellipse cx="-18" cy="-32" rx="30" ry="6"/><ellipse cx="66" cy="-24" rx="28" ry="8"/><ellipse cx="10" cy="-8" rx="26" ry="7"/><ellipse cx="-44" cy="4" rx="18" ry="5"/><ellipse cx="92" cy="-4" rx="16" ry="5"/><circle cx="44" cy="8" r="5"/><circle cx="-108" cy="-6" r="5"/><circle cx="-34" cy="-14" r="4"/></g>
+                        <path fill="none" stroke="#f6f6f4" stroke-width="5" stroke-linecap="round" d="M-124-20c10-10 30-17 50-20"/>
+                    </g></g>
+                    <g class="toss">
+                        <path fill="#111214" stroke="currentColor" stroke-width="7" stroke-linejoin="round" d="M30 340c0 23 79 42 176 42s176-19 176-42l-22 84c-4 20-18 30-38 30H90c-20 0-34-10-38-30z"/>
+                        <path fill="none" stroke="#f6f6f4" stroke-width="5" stroke-linecap="round" d="M66 392l8 28c3 9 8 13 17 13"/>
+                    </g>
+                </g>
+                <g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round">
+                    <path class="steam" style="--i:0" d="M74 292c-14-16 14-26 0-44"/><path class="steam" style="--i:1" d="M340 296c-14-16 14-26 0-44"/><path class="steam" style="--i:2" d="M372 272c-14-16 14-26 0-44"/>
+                </g>
+            </svg>
+            <div class="copy">
+                <h2 class="headline" data-i18n="ad-tortilla" data-set="word">Tortillita recién hecha.</h2>
+                <p data-i18n="ad-tortilla-text">Número 24 de la carta. De darle la vuelta nos encargamos nosotros.</p>
+            </div>
+        </section>
+
+        <section class="ad ad-ochre">
+            <svg class="drawing" viewBox="0 0 520 500" role="img" aria-label="Una botella de refresco vertiéndose sobre una sartén con dados de solomillo" data-i18n-label="pan-alt">
+                <defs>
+                    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle cx="3.5" cy="3.5" r="2.3" fill="#111214"/></pattern>
+                    <filter id="boil-1"><feTurbulence baseFrequency=".018" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+                    <filter id="boil-2"><feTurbulence baseFrequency=".018" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+                    <filter id="boil-3"><feTurbulence baseFrequency=".018" numOctaves="2" seed="13"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+                </defs>
+                <g class="boil">
+                    <g transform="rotate(-128 330 120)">
+                        <path fill="#111214" d="M312 8h36v34c0 26 30 40 30 82 0 22-10 32-10 54 0 24 10 34 10 58 0 16-8 22-20 22h-56c-12 0-20-6-20-22 0-24 10-34 10-58 0-22-10-32-10-54 0-42 30-56 30-82z"/>
+                        <path fill="none" stroke="#f6f6f4" stroke-width="6" stroke-linecap="round" d="M322 52c-4 26-26 42-26 72M300 196c-4 12-6 22-5 36"/>
+                        <path fill="#f6f6f4" d="M294 138h72c-2 14-6 22-6 36h-60c0-14-4-22-6-36z"/>
+                        <path fill="#111214" d="M306 6h48v-12h-48z"/>
+                    </g>
+                    <path class="pour" fill="none" stroke="#111214" stroke-width="13" stroke-linecap="round" stroke-dasharray="30 16" d="M236 196c-22 18-26 60-26 128"/>
+                    <path fill="none" stroke="#111214" stroke-width="5" stroke-linecap="round" d="M224 200c-20 26-24 64-24 124"/>
+                    <path fill="#111214" d="M370 372l128-34c14-4 22 16 8 22l-130 44z"/>
+                    <path fill="#111214" d="M34 340h344l-18 84c-4 20-18 30-38 30H90c-20 0-34-10-38-30z"/>
+                    <path fill="none" stroke="#f6f6f4" stroke-width="5" stroke-linecap="round" d="M62 378l10 40c3 10 8 14 18 14"/>
+                    <ellipse cx="206" cy="340" rx="176" ry="42" fill="#f6f6f4" stroke="#111214" stroke-width="9"/>
+                    <ellipse cx="206" cy="344" rx="154" ry="30" fill="url(#dots)"/>
+                    <path fill="#111214" d="M72 320h46v37h-46z"/><path fill="#f6f6f4" stroke="#111214" stroke-width="4" stroke-linejoin="round" d="M72 320l19-14h46l-19 14z"/><path fill="url(#dots)" stroke="#111214" stroke-width="4" stroke-linejoin="round" d="M118 320l19-14v37l-19 14z"/><path stroke="#f6f6f4" stroke-width="3" d="M80 330l12 14M94 328l12 14"/><path fill="#111214" d="M268 322h46v37h-46z"/><path fill="#f6f6f4" stroke="#111214" stroke-width="4" stroke-linejoin="round" d="M268 322l19-14h46l-19 14z"/><path fill="url(#dots)" stroke="#111214" stroke-width="4" stroke-linejoin="round" d="M314 322l19-14v37l-19 14z"/><path stroke="#f6f6f4" stroke-width="3" d="M276 332l12 14M290 330l12 14"/><path fill="#111214" d="M130 336h46v37h-46z"/><path fill="#f6f6f4" stroke="#111214" stroke-width="4" stroke-linejoin="round" d="M130 336l19-14h46l-19 14z"/><path fill="url(#dots)" stroke="#111214" stroke-width="4" stroke-linejoin="round" d="M176 336l19-14v37l-19 14z"/><path stroke="#f6f6f4" stroke-width="3" d="M138 346l12 14M152 344l12 14"/><path fill="#111214" d="M220 340h46v37h-46z"/><path fill="#f6f6f4" stroke="#111214" stroke-width="4" stroke-linejoin="round" d="M220 340l19-14h46l-19 14z"/><path fill="url(#dots)" stroke="#111214" stroke-width="4" stroke-linejoin="round" d="M266 340l19-14v37l-19 14z"/><path stroke="#f6f6f4" stroke-width="3" d="M228 350l12 14M242 348l12 14"/>
+                </g>
+                <g fill="none" stroke="#111214" stroke-width="5"><circle class="bubble" style="--i:0" cx="176" cy="300" r="8"/><circle class="bubble" style="--i:1" cx="232" cy="304" r="6"/><circle class="bubble" style="--i:2" cx="150" cy="306" r="5"/><circle class="bubble" style="--i:3" cx="252" cy="296" r="9"/><circle class="bubble" style="--i:4" cx="196" cy="296" r="5"/></g>
+                <g fill="none" stroke="#111214" stroke-width="6" stroke-linecap="round">
+                    <path class="steam" style="--i:0" d="M84 268c-14-16 14-26 0-44"/><path class="steam" style="--i:1" d="M116 256c-14-16 14-26 0-44"/><path class="steam" style="--i:2" d="M330 276c-14-16 14-26 0-44"/>
+                </g>
+            </svg>
+            <div class="copy">
+                <h2 class="headline" data-i18n="ad-dish" data-set="word">Solomillo a la Cocacola. Sí, ha leído bien.</h2>
+                <p data-i18n="ad-dish-text">Número 34 de la carta. Se pide con la cara seria.</p>
+                <a class="link" href="./menu.html" data-i18n="see-menu">Ver la carta</a>
+            </div>
+        </section>
+
+        <section class="ad ad-black ad-beer">
+            <div class="copy">
+                <h2 class="headline" data-i18n="ad-beer" data-set="word">Caña fresquita y buen trato.</h2>
+                <p data-i18n="ad-beer-text">Y vino a granel, por cuartos, medios y litros.</p>
+            </div>
+            <figure class="print develop">
+                <video src="./images/chapa/cana.mp4" poster="./images/chapa/cana.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+            </figure>
+        </section>
+
+        <section class="ad ad-break">
+            <figure class="print develop">
+                <video src="./images/chapa/sarten.mp4" poster="./images/chapa/sarten.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
+            </figure>
+            <div class="card">
+                <h2 class="headline" data-i18n="ad-break" data-set="word">Intermedio</h2>
+                <a class="link" href="./menu.html" data-i18n="ad-break-link">Vaya eligiendo</a>
+            </div>
+        </section>
+
+        <section class="ad ad-black ad-dinner">
+            <figure class="print develop">
+                <img src="./images/chapa/cena.jpg" alt="" width="900" height="998" loading="lazy">
+            </figure>
+            <div class="copy">
+                <span class="stamp" data-i18n="stamp">Sábado y domingo, cerrado</span>
+                <h2 class="headline" data-i18n="ad-night" data-set="word">Cerramos sábados y domingos.</h2>
+                <p data-i18n="hours">Horario: De Lun-Vie, de 18:00 a 23:30. La cocina cierra a las 22:30.</p>
+            </div>
+        </section>
+
+        <section class="ad">
+            <a class="map" href="https://www.google.com/maps/dir/?api=1&amp;destination=Tasca+La+Carambola%2C+Calle+Las+Macetas+8%2C+38360+El+Sauzal%2C+Tenerife" target="_blank" rel="noopener" aria-label="Cómo llegar en Google Maps" data-i18n-label="map-alt">
+                <svg viewBox="150 0 830 752" aria-hidden="true">
+                    <defs>
+                        <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path stroke="#111214" stroke-width="2.4" d="M0 0v6"/></pattern>
+                        <path id="way-vecinal" d="M470 214L700 0"/>
+                        <path id="way-tf" d="M872 180C856 280 850 350 868 440"/>
+                        <path id="way-macetas" d="M470 392c50 22 110 14 168 28 40 10 74 34 112 64"/>
+                        <path id="way-simon" d="M402 540c26 52 34 110 36 212"/>
+                        <path id="way-sierva" d="M206 22c10 66 26 118 66 186"/>
+                    </defs>
+                    <g class="boil sketch" fill="none" stroke="#111214" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke-width="2.5" d="M925 210l5-11 4 11 6-9 3 9M950 250l5-11 4 11 6-9 3 9M918 360l5-11 4 11 6-9 3 9M955 390l5-11 4 11 6-9 3 9M938 520l5-11 4 11 6-9 3 9M262 380l5-11 4 11 6-9 3 9M300 420l5-11 4 11 6-9 3 9M290 560l5-11 4 11 6-9 3 9M350 600l5-11 4 11 6-9 3 9M640 500l5-11 4 11 6-9 3 9M690 540l5-11 4 11 6-9 3 9M520 40l5-11 4 11 6-9 3 9M470 90l5-11 4 11 6-9 3 9M330 120l5-11 4 11 6-9 3 9"/>
+                        <g stroke-width="3.5"><g transform="translate(446 292) rotate(-41)"><path fill="#f6f6f4" d="M0 0h210v46H0z"/><path fill="url(#hatch)" d="M0 23.0h210v23.0H0z"/><path d="M0 23.0h210M0 0h210v46H0zM30 0v46M60 0v46M90 0v46M120 0v46M150 0v46M180 0v46"/></g><g transform="translate(512 366) rotate(-41)"><path fill="#f6f6f4" d="M0 0h120v40H0z"/><path fill="url(#hatch)" d="M0 20.0h120v20.0H0z"/><path d="M0 20.0h120M0 0h120v40H0zM30 0v40M60 0v40M90 0v40"/></g><g transform="translate(604 366) rotate(-41)"><path fill="#f6f6f4" d="M0 0h150v40H0z"/><path fill="url(#hatch)" d="M0 20.0h150v20.0H0z"/><path d="M0 20.0h150M0 0h150v40H0zM30 0v40M60 0v40M90 0v40M120 0v40"/></g><g transform="translate(330 266) rotate(-40)"><path fill="#f6f6f4" d="M0 0h120v36H0z"/><path fill="url(#hatch)" d="M0 18.0h120v18.0H0z"/><path d="M0 18.0h120M0 0h120v36H0z"/></g><g transform="translate(236 42) rotate(-14)"><path fill="#f6f6f4" d="M0 0h46v84H0z"/><path fill="url(#hatch)" d="M0 42.0h46v42.0H0z"/><path d="M0 42.0h46M0 0h46v84H0z"/></g><g transform="translate(712 392) rotate(20)"><path fill="#f6f6f4" d="M0 0h58v88H0z"/><path fill="url(#hatch)" d="M0 44.0h58v44.0H0z"/><path d="M0 44.0h58M0 0h58v88H0z"/></g><g transform="translate(746 322) rotate(0)"><path fill="#f6f6f4" d="M0 0h50v52H0z"/><path fill="url(#hatch)" d="M0 26.0h50v26.0H0z"/><path d="M0 26.0h50M0 0h50v52H0z"/></g><g transform="translate(746 210) rotate(3)"><path fill="#f6f6f4" d="M0 0h60v36H0z"/><path fill="url(#hatch)" d="M0 18.0h60v18.0H0z"/><path d="M0 18.0h60M0 0h60v36H0z"/></g><g transform="translate(338 452) rotate(-22)"><path fill="#f6f6f4" d="M0 0h38v60H0z"/><path fill="url(#hatch)" d="M0 30.0h38v30.0H0z"/><path d="M0 30.0h38M0 0h38v60H0z"/></g><g transform="translate(300 28) rotate(8)"><path fill="#f6f6f4" d="M0 0h56v30H0z"/><path fill="url(#hatch)" d="M0 15.0h56v15.0H0z"/><path d="M0 15.0h56M0 0h56v30H0z"/></g><g transform="translate(620 560) rotate(-50)"><path fill="#f6f6f4" d="M0 0h70v48H0z"/><path fill="url(#hatch)" d="M0 24.0h70v24.0H0z"/><path d="M0 24.0h70M0 0h70v48H0z"/></g><g transform="translate(486 634) rotate(8)"><path fill="#f6f6f4" d="M0 0h82v40H0z"/><path fill="url(#hatch)" d="M0 20.0h82v20.0H0z"/><path d="M0 20.0h82M0 0h82v40H0z"/></g><g transform="translate(700 610) rotate(-28)"><path fill="#f6f6f4" d="M0 0h56v40H0z"/><path fill="url(#hatch)" d="M0 20.0h56v20.0H0z"/><path d="M0 20.0h56M0 0h56v40H0z"/></g><g transform="translate(560 690) rotate(-30)"><path fill="#f6f6f4" d="M0 0h60v44H0z"/><path fill="url(#hatch)" d="M0 22.0h60v22.0H0z"/><path d="M0 22.0h60M0 0h60v44H0z"/></g><g transform="translate(236 600) rotate(-28)"><path fill="#f6f6f4" d="M0 0h70v50H0z"/><path fill="url(#hatch)" d="M0 25.0h70v25.0H0z"/><path d="M0 25.0h70M0 0h70v50H0z"/></g><g transform="translate(172 520) rotate(28)"><path fill="#f6f6f4" d="M0 0h64v48H0z"/><path fill="url(#hatch)" d="M0 24.0h64v24.0H0z"/><path d="M0 24.0h64M0 0h64v48H0z"/></g><g transform="translate(212 424) rotate(-30)"><path fill="#f6f6f4" d="M0 0h56v44H0z"/><path fill="url(#hatch)" d="M0 22.0h56v22.0H0z"/><path d="M0 22.0h56M0 0h56v44H0z"/></g><g transform="translate(640 40) rotate(-40)"><path fill="#f6f6f4" d="M0 0h64v54H0z"/><path fill="url(#hatch)" d="M0 27.0h64v27.0H0z"/><path d="M0 27.0h64M0 0h64v54H0z"/></g><g transform="translate(770 34) rotate(28)"><path fill="#f6f6f4" d="M0 0h60v50H0z"/><path fill="url(#hatch)" d="M0 25.0h60v25.0H0z"/><path d="M0 25.0h60M0 0h60v50H0z"/></g></g>
+                        <g stroke-width="3"><path transform="translate(512 132) scale(1)" fill="none" d="M0 30C2 18 2 10 0 0M0 0C-6-10-16-10-20-2M0 0C6-10 16-10 20-2M0 0C-8-4-16 2-17 10M0 0C8-4 16 2 17 10M0 0C-2-10 2-14 6-16"/><path transform="translate(556 92) scale(1)" fill="none" d="M0 30C2 18 2 10 0 0M0 0C-6-10-16-10-20-2M0 0C6-10 16-10 20-2M0 0C-8-4-16 2-17 10M0 0C8-4 16 2 17 10M0 0C-2-10 2-14 6-16"/><path transform="translate(600 52) scale(1)" fill="none" d="M0 30C2 18 2 10 0 0M0 0C-6-10-16-10-20-2M0 0C6-10 16-10 20-2M0 0C-8-4-16 2-17 10M0 0C8-4 16 2 17 10M0 0C-2-10 2-14 6-16"/><path transform="translate(908 150) scale(0.9)" fill="none" d="M0 30C2 18 2 10 0 0M0 0C-6-10-16-10-20-2M0 0C6-10 16-10 20-2M0 0C-8-4-16 2-17 10M0 0C8-4 16 2 17 10M0 0C-2-10 2-14 6-16"/><path transform="translate(900 300) scale(0.9)" fill="none" d="M0 30C2 18 2 10 0 0M0 0C-6-10-16-10-20-2M0 0C6-10 16-10 20-2M0 0C-8-4-16 2-17 10M0 0C8-4 16 2 17 10M0 0C-2-10 2-14 6-16"/><path transform="translate(196 372) scale(1)" fill="none" d="M0 30C2 18 2 10 0 0M0 0C-6-10-16-10-20-2M0 0C6-10 16-10 20-2M0 0C-8-4-16 2-17 10M0 0C8-4 16 2 17 10M0 0C-2-10 2-14 6-16"/><path transform="translate(250 506) scale(1)" fill="none" d="M0 30C2 18 2 10 0 0M0 0C-6-10-16-10-20-2M0 0C6-10 16-10 20-2M0 0C-8-4-16 2-17 10M0 0C8-4 16 2 17 10M0 0C-2-10 2-14 6-16"/><path transform="translate(330 690) scale(1)" fill="none" d="M0 30C2 18 2 10 0 0M0 0C-6-10-16-10-20-2M0 0C6-10 16-10 20-2M0 0C-8-4-16 2-17 10M0 0C8-4 16 2 17 10M0 0C-2-10 2-14 6-16"/><path transform="translate(400 650) scale(0.9)" fill="none" d="M0 30C2 18 2 10 0 0M0 0C-6-10-16-10-20-2M0 0C6-10 16-10 20-2M0 0C-8-4-16 2-17 10M0 0C8-4 16 2 17 10M0 0C-2-10 2-14 6-16"/><path transform="translate(560 560) scale(0.9)" fill="none" d="M0 30C2 18 2 10 0 0M0 0C-6-10-16-10-20-2M0 0C6-10 16-10 20-2M0 0C-8-4-16 2-17 10M0 0C8-4 16 2 17 10M0 0C-2-10 2-14 6-16"/><path transform="translate(790 700) scale(1)" fill="none" d="M0 30C2 18 2 10 0 0M0 0C-6-10-16-10-20-2M0 0C6-10 16-10 20-2M0 0C-8-4-16 2-17 10M0 0C8-4 16 2 17 10M0 0C-2-10 2-14 6-16"/><path transform="translate(936 440) scale(0.9)" fill="none" d="M0 30C2 18 2 10 0 0M0 0C-6-10-16-10-20-2M0 0C6-10 16-10 20-2M0 0C-8-4-16 2-17 10M0 0C8-4 16 2 17 10M0 0C-2-10 2-14 6-16"/></g>
+                        <g><path stroke="#111214" stroke-width="34" d="M405-20C420 40 412 105 372 160 345 192 288 205 285 258c-2 44 34 70 78 62 36-6 60-50 96-82L725-20"/><path stroke="#111214" stroke-width="34" d="M912-20C880 60 858 140 846 240c-8 70-14 130-2 200 12 62 46 120 72 184l66 160"/><path stroke="#111214" stroke-width="24" d="M180-20c10 60 24 110 40 160 10 32 26 62 58 88"/><path stroke="#111214" stroke-width="24" d="M150 296c36-26 78-40 132-44"/><path stroke="#111214" stroke-width="24" d="M340 334c18 40 34 76 52 118 24 56 56 108 66 170 6 44 6 90 6 150"/><path stroke="#111214" stroke-width="24" d="M884 566c-50 26-82 56-124 84-34 24-62 60-86 122"/><path stroke="#111214" stroke-width="30" d="M384 318c18 34 46 72 92 92 44 18 104 14 158 28 44 12 78 40 116 72"/><path stroke="#f6f6f4" stroke-width="25" d="M405-20C420 40 412 105 372 160 345 192 288 205 285 258c-2 44 34 70 78 62 36-6 60-50 96-82L725-20"/><path stroke="#f6f6f4" stroke-width="25" d="M912-20C880 60 858 140 846 240c-8 70-14 130-2 200 12 62 46 120 72 184l66 160"/><path stroke="#f6f6f4" stroke-width="15" d="M180-20c10 60 24 110 40 160 10 32 26 62 58 88"/><path stroke="#f6f6f4" stroke-width="15" d="M150 296c36-26 78-40 132-44"/><path stroke="#f6f6f4" stroke-width="15" d="M340 334c18 40 34 76 52 118 24 56 56 108 66 170 6 44 6 90 6 150"/><path stroke="#f6f6f4" stroke-width="15" d="M884 566c-50 26-82 56-124 84-34 24-62 60-86 122"/><path stroke="#f2b211" stroke-width="21" d="M384 318c18 34 46 72 92 92 44 18 104 14 158 28 44 12 78 40 116 72"/><path stroke="#111214" stroke-width="2.5" stroke-dasharray="14 12" d="M405-20C420 40 412 105 372 160 345 192 288 205 285 258c-2 44 34 70 78 62 36-6 60-50 96-82L725-20M912-20C880 60 858 140 846 240c-8 70-14 130-2 200 12 62 46 120 72 184l66 160"/></g>
+                    </g>
+                    <path class="route" fill="none" stroke="#111214" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 14" d="M384 318c18 34 46 72 92 92 44 18 104 14 158 28 44 12 78 40 116 72"/>
+                    <g class="names">
+                        <text><textPath href="#way-vecinal" startOffset="14%">Carr. Vecinal</textPath></text>
+                        <text><textPath href="#way-tf" startOffset="28%">TF-172</textPath></text>
+                        <text class="ours"><textPath href="#way-macetas">C. Las Macetas</textPath></text>
+                        <text><textPath href="#way-simon">C. San Simón</textPath></text>
+                        <text><textPath href="#way-sierva" startOffset="4%">Sierva de Dios</textPath></text>
+                    </g>
+                    <g fill="none" stroke="#f2b211" stroke-width="9" stroke-linecap="round"><path class="ray" style="--i:0" transform="rotate(60 540 512)" d="M540 428v-16"/><path class="ray" style="--i:1" transform="rotate(90 540 512)" d="M540 428v-16"/><path class="ray" style="--i:2" transform="rotate(120 540 512)" d="M540 428v-16"/><path class="ray" style="--i:3" transform="rotate(150 540 512)" d="M540 428v-16"/><path class="ray" style="--i:4" transform="rotate(180 540 512)" d="M540 428v-16"/><path class="ray" style="--i:5" transform="rotate(210 540 512)" d="M540 428v-16"/><path class="ray" style="--i:6" transform="rotate(240 540 512)" d="M540 428v-16"/><path class="ray" style="--i:7" transform="rotate(270 540 512)" d="M540 428v-16"/><path class="ray" style="--i:8" transform="rotate(300 540 512)" d="M540 428v-16"/><path class="ray" style="--i:9" transform="rotate(330 540 512)" d="M540 428v-16"/></g>
+                    <circle cx="540" cy="512" r="70" fill="#fff"/>
+                    <image href="./images/chapa/logo-black.png" x="465" y="437" width="150" height="150"/>
+                    <g transform="translate(222 684)" stroke="#111214" stroke-width="3" fill="#f6f6f4"><circle r="40"/><path fill="#111214" d="M0-34L9 0H-9z"/><path d="M0 34L9 0H-9z"/><text y="-48" text-anchor="middle" stroke="none" fill="#111214">N</text></g>
+                </svg>
+                <span class="hint" data-i18n="directions">Cómo llegar</span>
+            </a>
+            <div class="copy">
+                <h2 class="headline" data-i18n="ad-lamp" data-set="word">Busque el farol.</h2>
+                <p>Calle Las Macetas, 8. El Sauzal, Tenerife.</p>
+                <ul class="contact">
+                    <li><a href="tel:+34607385947" aria-label="Teléfono" data-i18n-label="phone"><svg aria-hidden="true"><use href="./images/chapa/iconos.svg#phone"/></svg></a></li>
+                    <li><a href="https://wa.me/+34607385947" aria-label="WhatsApp"><svg aria-hidden="true"><use href="./images/chapa/iconos.svg#whatsapp-logo"/></svg></a></li>
+                    <li><a href="https://goo.gl/maps/wRXkE8eQZwrQahjSA" target="_blank" rel="noopener" aria-label="Mapa" data-i18n-label="map"><svg aria-hidden="true"><use href="./images/chapa/iconos.svg#map-pin"/></svg></a></li>
+                    <li><a href="https://instagram.com/tascalacarambola" aria-label="Instagram"><svg aria-hidden="true"><use href="./images/chapa/iconos.svg#instagram-logo"/></svg></a></li>
+                    <li><a href="mailto:tascalacarambola@gmail.com" aria-label="Email"><svg aria-hidden="true"><use href="./images/chapa/iconos.svg#envelope-simple"/></svg></a></li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">© 2025 Tasca La Carambola</a>
+        <a href="./aviso-legal.html">Aviso Legal</a>
+        <a href="./politica-privacidad.html">Política de privacidad</a>
+        <a href="./faq.html" data-i18n="faq-link">Preguntas frecuentes</a>
+        <button type="button" class="film-toggle">Parar la película</button>
+    </footer>
+
+    <aside class="bulletin">
+        <strong data-i18n="bulletin">Última hora</strong>
+        <p data-i18n="banner-message" data-set="ticker"></p>
+    </aside>
 
     <script src="./assets/js/main.js"></script>
 </body>

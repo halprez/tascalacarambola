@@ -36,3 +36,6 @@ Temporary Items
 
 # customize Headers whiteout touch git submodule.
 layouts/partials/extra-head.html
+
+# Estado de runtime del bucle Develop
+.claude/loop/

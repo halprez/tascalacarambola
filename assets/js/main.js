@@ -1,175 +1,247 @@
-// Language management
-function detectBrowserLanguage() {
-    const supported = ['es', 'en', 'de'];
-    const candidates = navigator.languages && navigator.languages.length
-        ? navigator.languages
-        : [navigator.language || 'es'];
-    for (const raw of candidates) {
-        const code = (raw || '').toLowerCase().split('-')[0];
-        if (supported.includes(code)) return code;
-    }
-    return 'es';
-}
-let currentLanguage = localStorage.getItem('selectedLanguage') || detectBrowserLanguage();
+const LANGUAGES = { es: 'Español', en: 'English', de: 'Deutsch' };
 
-// Theme management
-let currentTheme = localStorage.getItem('selectedTheme') || 'dark';
+const root = document.documentElement;
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-// Translations cache
-let translationsData = null;
+let translations = {};
+let menu = [];
+let language = initialLanguage();
 
-// Initialize language on page load
 document.addEventListener('DOMContentLoaded', async () => {
-    await loadTranslations();
-    setLanguage(currentLanguage);
-    setTheme(currentTheme);
+    setupThemeToggles();
     setupLanguageSwitcher();
-    setupThemeToggle();
+    setupFilmToggle();
+    setupVideos();
+    setupNeon();
+    [translations, menu] = await Promise.all([loadTranslations(), loadMenu()]);
+    setLanguage(language);
+    revealOnSight();
 });
 
-// Load translations from JSON file
+/* ---------- idioma ---------- */
+
+function initialLanguage() {
+    const saved = localStorage.getItem('selectedLanguage');
+    return saved in LANGUAGES ? saved : detectBrowserLanguage();
+}
+
+function detectBrowserLanguage() {
+    const codes = (navigator.languages || [navigator.language || 'es']).map(tag => tag.toLowerCase().split('-')[0]);
+    return codes.find(code => code in LANGUAGES) || 'es';
+}
+
 async function loadTranslations() {
     try {
-        const response = await fetch('./data/translations.json');
-        const data = await response.json();
-        translationsData = data.translations;
+        return (await (await fetch('./data/translations.json')).json()).translations;
     } catch (error) {
         console.error('Error loading translations:', error);
-        translationsData = {}; // Fallback to empty object
+        return {};
     }
 }
 
-function setLanguage(lang) {
-    if (['es', 'en', 'de'].includes(lang)) {
-        currentLanguage = lang;
-        localStorage.setItem('selectedLanguage', lang);
-        updatePageLanguage();
-
-        // Update html lang attribute
-        document.documentElement.lang = lang;
-
-        // Update language flags/buttons
-        document.querySelectorAll('[data-lang-button]').forEach(btn => {
-            btn.classList.toggle('active', btn.dataset.langButton === lang);
-        });
-    }
+function translate(key) {
+    return translations[key]?.[language] ?? '';
 }
 
-function setTheme(theme) {
-    if (['light', 'dark'].includes(theme)) {
-        currentTheme = theme;
-        localStorage.setItem('selectedTheme', theme);
+function setLanguage(next) {
+    language = next;
+    root.lang = next;
 
-        if (theme === 'dark') {
-            document.documentElement.removeAttribute('data-theme');
-        } else {
-            document.documentElement.setAttribute('data-theme', theme);
-        }
-    }
-}
-
-function setupThemeToggle() {
-    const themeToggle = document.getElementById('theme-toggle');
-    if (!themeToggle) return;
-
-    themeToggle.addEventListener('click', () => {
-        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        setTheme(newTheme);
-    });
-}
-
-function updatePageLanguage() {
-    // Update all elements with data-i18n attribute
     document.querySelectorAll('[data-i18n]').forEach(element => {
-        const key = element.getAttribute('data-i18n');
-        const translation = getTranslation(key);
-        if (translation) {
-            element.textContent = translation;
-        }
+        const text = translate(element.dataset.i18n);
+        if (text || element.dataset.i18n in translations) setText(element, text);
+    });
+    document.querySelectorAll('[data-i18n-label]').forEach(element => {
+        const label = translate(element.dataset.i18nLabel);
+        if (label) element.setAttribute('aria-label', label);
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(image => {
+        image.alt = translate(image.dataset.i18nAlt) || image.alt;
+    });
+    labelNeon();
+    document.querySelectorAll('[data-language]').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.language === next));
     });
 
-    // Trigger any language-specific updates
-    if (window.onLanguageChange) {
-        window.onLanguageChange(currentLanguage);
-    }
+    renderMenu();
+    updateFilmToggle();
+    window.onLanguageChange?.(next);
 }
 
 function setupLanguageSwitcher() {
-    const flags = {
-        es: { name: 'Español', flag: 'es' },
-        en: { name: 'English', flag: 'gb' },
-        de: { name: 'Deutsch', flag: 'de' }
-    };
-
-    const switcher = document.getElementById('language-switcher');
+    const switcher = document.querySelector('.languages');
     if (!switcher) return;
 
-    const menuHtml = Object.entries(flags)
-        .map(([lang, { name, flag }]) =>
-            `<a href="#" data-lang-button="${lang}" class="lang-btn ${lang === currentLanguage ? 'active' : ''}">
-        <span class="flag fi fi-${flag}"></span>
-      </a>`
-        )
-        .join('');
+    switcher.append(...Object.entries(LANGUAGES).map(([code, name]) => {
+        const button = el('button', { type: 'button', lang: code, 'aria-label': name, 'data-language': code }, code.toUpperCase());
+        button.addEventListener('click', () => {
+            localStorage.setItem('selectedLanguage', code);
+            setLanguage(code);
+            revealOnSight();
+        });
+        return button;
+    }));
+}
 
-    switcher.innerHTML = menuHtml;
+/* ---------- texto compuesto a mano ---------- */
 
-    // Add event listeners
-    document.querySelectorAll('[data-lang-button]').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            e.preventDefault();
+function setText(element, text) {
+    const unit = element.dataset.set;
+    if (!unit || !text) {
+        element.textContent = text;
+        return;
+    }
+    if (unit === 'ticker') return setTicker(element, text);
 
-            // On mobile (when other buttons are hidden), toggle dropdown
-            if (window.innerWidth <= 684) {
-                if (btn.classList.contains('active')) {
-                    // Toggle the dropdown
-                    switcher.classList.toggle('open');
-                } else {
-                    // Select language and close dropdown
-                    setLanguage(btn.dataset.langButton);
-                    switcher.classList.remove('open');
-                }
-            } else {
-                setLanguage(btn.dataset.langButton);
-            }
+    let index = 0;
+    const spans = text.split(/(\s+)/).map(piece => {
+        if (!piece.trim()) return piece;
+        const span = el('span', { class: unit, 'aria-hidden': 'true' }, piece);
+        span.style.setProperty('--i', index++);
+        return span;
+    });
+    element.replaceChildren(el('span', { class: 'visually-hidden' }, text), ...spans);
+}
+
+// Teletipo: copias idénticas que avanzan una letra por paso; al recorrer una entera, vuelve a empezar.
+function setTicker(element, text) {
+    const gap = '   ·   ';
+    const copies = Array.from({ length: 5 }, () => el('span', {}, text, el('i', {}, gap)));
+    const tape = el('span', { class: 'tape', 'aria-hidden': 'true' }, ...copies);
+    tape.style.setProperty('--letters', text.length + gap.length);
+    element.replaceChildren(el('span', { class: 'visually-hidden' }, text), tape);
+}
+
+/* ---------- día y noche ---------- */
+
+function setupThemeToggles() {
+    document.querySelectorAll('.cap').forEach(cap => cap.addEventListener('click', () => flipTheme(cap)));
+}
+
+function flipTheme(cap) {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    const apply = () => {
+        root.dataset.theme = next;
+        localStorage.setItem('theme', next);
+    };
+    if (!document.startViewTransition || !isFilmRunning()) return apply();
+
+    const { left, top, width, height } = cap.getBoundingClientRect();
+    root.style.setProperty('--x', `${left + width / 2}px`);
+    root.style.setProperty('--y', `${top + height / 2}px`);
+    document.startViewTransition(apply);
+}
+
+/* ---------- la película: grano, revelados y vídeos ---------- */
+
+function isFilmRunning() {
+    return root.classList.contains('film');
+}
+
+function setupFilmToggle() {
+    document.querySelector('.film-toggle')?.addEventListener('click', () => {
+        const running = root.classList.toggle('film');
+        localStorage.setItem('film', running ? 'on' : 'off');
+        updateFilmToggle();
+        document.querySelectorAll('video').forEach(video => running && video.dataset.visible ? play(video) : video.pause());
+    });
+}
+
+function updateFilmToggle() {
+    const toggle = document.querySelector('.film-toggle');
+    if (toggle) toggle.textContent = translate(isFilmRunning() ? 'film-stop' : 'film-start') || toggle.textContent;
+}
+
+function setupVideos() {
+    const observer = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+        target.dataset.visible = isIntersecting ? 'yes' : '';
+        if (isIntersecting && isFilmRunning()) play(target);
+        else target.pause();
+    }), { threshold: .2 });
+    document.querySelectorAll('video').forEach(video => observer.observe(video));
+}
+
+function play(video) {
+    video.play().catch(() => { /* sin permiso de reproducción queda el póster */ });
+}
+
+function revealOnSight() {
+    const observer = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) return;
+        target.classList.add('seen');
+        observer.unobserve(target);
+    }), { threshold: .15 });
+
+    document.querySelectorAll('[data-set], .develop, .stamp, .dish').forEach(element => observer.observe(element));
+    document.querySelectorAll('.develop').forEach(element => {
+        element.addEventListener('animationend', event => {
+            if (event.animationName === 'develop') element.classList.add('developed');
         });
     });
-
-    // Close dropdown when clicking outside
-    document.addEventListener('click', (e) => {
-        if (window.innerWidth <= 684 && !switcher.contains(e.target)) {
-            switcher.classList.remove('open');
-        }
-    });
 }
 
-function getTranslation(key) {
-    if (!translationsData) {
-        return ''; // Not loaded yet
-    }
+/* ---------- neón: abierto o cerrado ---------- */
 
-    if (translationsData[key] && translationsData[key][currentLanguage]) {
-        return translationsData[key][currentLanguage];
+async function setupNeon() {
+    const scene = document.querySelector('.door');
+    if (!scene) return;
+    try {
+        const schedule = await (await fetch('./data/horario.json')).json();
+        const update = () => {
+            const open = isOpen(schedule, new Date());
+            scene.classList.toggle('is-open', open);
+            scene.classList.toggle('is-closed', !open);
+            scene.querySelector('.neon').removeAttribute('hidden');
+            labelNeon();
+        };
+        update();
+        setInterval(update, 60_000);
+    } catch (error) {
+        console.error('Error loading opening hours:', error); // sin horario fiable, el neón no se enseña
     }
-    return '';
 }
 
-// Simple CSV parser
+function labelNeon() {
+    const scene = document.querySelector('.door');
+    const label = scene && translate(scene.classList.contains('is-open') ? 'open-now' : 'closed-now');
+    if (label) scene.querySelector('.neon').setAttribute('aria-label', label);
+}
+
+// Siempre en hora canaria, esté donde esté quien mira la web.
+function isOpen({ timezone, weekdays, opens, closes, holidays }, now) {
+    const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {
+        timeZone: timezone, hourCycle: 'h23',
+        year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit'
+    }).formatToParts(now).map(({ type, value }) => [type, value]));
+    const date = `${parts.year}-${parts.month}-${parts.day}`;
+    const time = `${parts.hour}:${parts.minute}`;
+
+    return weekdays.includes(new Date(date).getUTCDay())
+        && time >= opens && time < closes
+        && !holidays.some(({ from, to }) => date >= from && date <= to);
+}
+
+/* ---------- carta ---------- */
+
+async function loadMenu() {
+    if (!document.getElementById('menu-container')) return [];
+    try {
+        return csvToMenuStructure(parseCSV(await (await fetch('./data/menu.csv')).text()));
+    } catch (error) {
+        console.error('Error loading menu:', error);
+        return [];
+    }
+}
+
 function parseCSV(text) {
-    const lines = text.trim().split('\n');
-    const headers = lines[0].split(',');
-
-    return lines.slice(1).map(line => {
+    const [header, ...lines] = text.trim().split(/\r?\n/);
+    const columns = header.split(',');
+    return lines.map(line => {
         const values = parseCSVLine(line);
-        const row = {};
-        headers.forEach((header, index) => {
-            row[header] = values[index] || '';
-        });
-        return row;
+        return Object.fromEntries(columns.map((column, index) => [column, values[index] || '']));
     });
 }
 
-// Handle CSV line parsing with proper quote handling
 function parseCSVLine(line) {
     const values = [];
     let current = '';
@@ -177,15 +249,11 @@ function parseCSVLine(line) {
 
     for (let i = 0; i < line.length; i++) {
         const char = line[i];
-        const nextChar = line[i + 1];
-
-        if (char === '"') {
-            if (inQuotes && nextChar === '"') {
-                current += '"';
-                i++; // Skip next quote
-            } else {
-                inQuotes = !inQuotes;
-            }
+        if (char === '"' && inQuotes && line[i + 1] === '"') {
+            current += '"';
+            i++;
+        } else if (char === '"') {
+            inQuotes = !inQuotes;
         } else if (char === ',' && !inQuotes) {
             values.push(current);
             current = '';
@@ -193,256 +261,84 @@ function parseCSVLine(line) {
             current += char;
         }
     }
-    values.push(current); // Add last value
-    return values;
+    return [...values, current];
 }
 
-// Convert CSV data to menu structure
-function csvToMenuStructure(csvData) {
-    const categoriesMap = new Map();
-
-    csvData.forEach(row => {
-        const categoryKey = row.category_es.toLowerCase()
-            .replace(/\s+/g, '-')
-            .replace(/ñ/g, 'n')
-            .replace(/á/g, 'a')
-            .replace(/é/g, 'e')
-            .replace(/í/g, 'i')
-            .replace(/ó/g, 'o')
-            .replace(/ú/g, 'u');
-
-        if (!categoriesMap.has(categoryKey)) {
-            categoriesMap.set(categoryKey, {
-                id: categoryKey,
-                names: {
-                    es: row.category_es,
-                    en: row.category_en,
-                    de: row.category_de
-                },
-                items: []
-            });
+function csvToMenuStructure(rows) {
+    const categories = new Map();
+    rows.forEach(row => {
+        const id = row.category_es.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '-');
+        if (!categories.has(id)) {
+            categories.set(id, { id, names: { es: row.category_es, en: row.category_en, de: row.category_de }, items: [] });
         }
-
-        const prices = [row.price1, row.price2, row.price3].filter(p => p && p.trim() !== '');
-
-        categoriesMap.get(categoryKey).items.push({
-            id: parseInt(row.id),
-            names: {
-                es: row.name_es,
-                en: row.name_en,
-                de: row.name_de
-            },
-            prices: prices
+        categories.get(id).items.push({
+            number: row.id,
+            names: { es: row.name_es, en: row.name_en, de: row.name_de },
+            prices: [row.price1, row.price2, row.price3].map(price => price.trim()).filter(Boolean)
         });
     });
-
-    return Array.from(categoriesMap.values());
+    return [...categories.values()];
 }
 
-function loadAndRenderMenu() {
-    const menuContainer = document.getElementById('menu-container');
-    if (!menuContainer) return;
+function renderMenu() {
+    const container = document.getElementById('menu-container');
+    if (!container || !menu.length) return;
 
-    fetch('./data/menu.csv')
-        .then(response => response.text())
-        .then(csvText => {
-            const csvData = parseCSV(csvText);
-            const categories = csvToMenuStructure(csvData);
-            menuContainer.innerHTML = renderMenuNavigation(categories) + renderMenu(categories);
-            initMenuScrollSpy();
-            adjustMenuItemFontSizes();
-        })
-        .catch(error => {
-            console.error('Error loading menu:', error);
-            menuContainer.innerHTML = '<p>Error loading menu</p>';
-        });
+    container.replaceChildren(
+        el('nav', { class: 'menu-navigation', 'aria-label': translate('menu-title') },
+            ...menu.map(({ id, names }) => el('a', { href: `#${id}` }, localized(names)))),
+        ...menu.map(({ id, names, items }) =>
+            el('section', { id, class: 'menu-category' },
+                el('h2', {}, localized(names)),
+                el('ol', {}, ...items.map(renderDish))))
+    );
+    initMenuScrollSpy();
 }
 
-function renderMenuNavigation(categories) {
-    return `
-    <nav class="menu-navigation">
-      <ul class="menu-nav-list">
-        ${categories.map(category => `
-          <li>
-            <a href="#${category.id}" class="menu-nav-link">
-              ${getLocalizedName(category.names)}
-            </a>
-          </li>
-        `).join('')}
-      </ul>
-    </nav>
-  `;
+function renderDish({ number, names, prices }) {
+    return el('li', { class: 'dish' },
+        el('span', { class: 'number' }, number),
+        el('span', {}, localized(names)),
+        el('span', { class: 'prices' }, ...labelledPrices(prices).map(({ label, amount }) =>
+            el('span', {}, ...(label ? [el('small', {}, label)] : []), amount))));
 }
 
-function renderMenu(categories) {
-    return categories.map(category => `
-    <section id="${category.id}" class="menu-category">
-      <h3 class="category-title">${getLocalizedName(category.names)}</h3>
-      <table class="menu-table">
-        <thead>
-          <tr>
-            <th style="text-align: center">#</th>
-            <th style="text-align: center">${getTableHeaderLabel(category.id)}</th>
-            <th style="text-align: center">Precio</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${category.items.map(item => `
-            <tr>
-              <td>${item.id}</td>
-              <td>${getLocalizedName(item.names)}</td>
-              <td class="price-cell">${item.prices.join('<br>')}</td>
-            </tr>
-          `).join('')}
-        </tbody>
-      </table>
-    </section>
-  `).join('');
-}
-
-function getLocalizedName(names) {
-    return names[currentLanguage] || names['es'];
-}
-
-function getTableHeaderLabel(categoryId) {
-    const labels = {
-        'tapas': {
-            es: 'Plato',
-            en: 'Dish',
-            de: 'Gericht'
-        },
-        'vinos-tintos': {
-            es: 'Producto',
-            en: 'Product',
-            de: 'Produkt'
-        },
-        'vinos-blancos': {
-            es: 'Producto',
-            en: 'Product',
-            de: 'Produkt'
-        },
-        'cervezas': {
-            es: 'Producto',
-            en: 'Product',
-            de: 'Produkt'
-        },
-        'otras-bebidas': {
-            es: 'Producto',
-            en: 'Product',
-            de: 'Produkt'
-        },
-        'postres-cafes': {
-            es: 'Producto',
-            en: 'Product',
-            de: 'Produkt'
-        }
-    };
-
-    const label = labels[categoryId] || {
-        es: 'Plato',
-        en: 'Dish',
-        de: 'Gericht'
-    };
-
-    return label[currentLanguage] || label['es'];
-}
-
-// Set callback for menu page
-window.onLanguageChange = (lang) => {
-    const menuContainer = document.getElementById('menu-container');
-    if (menuContainer && menuContainer.innerHTML) {
-        // Re-render menu with new language
-        loadAndRenderMenu();
+// «7€, 10€» son media y ración entera; «copa 3€» o «1/2 6€» ya traen su medida.
+function labelledPrices(prices) {
+    const isPortionPair = prices.length === 2 && prices.every(price => /^[\d.]+€$/.test(price));
+    if (isPortionPair) {
+        return [{ label: '½', amount: prices[0] }, { label: '1', amount: prices[1] }];
     }
-};
+    return prices.map(price => {
+        const [, measure, amount] = price.match(/^(?:(\S+)\s+)?(\S+)$/) || [null, null, price];
+        return { label: measure === 'copa' ? translate('glass') : measure, amount };
+    });
+}
 
-// Active section highlighting for menu navigation
+function localized(names) {
+    return names[language] || names.es;
+}
+
+let scrollSpy;
 function initMenuScrollSpy() {
-    const sections = document.querySelectorAll('.menu-category');
-    const navLinks = document.querySelectorAll('.menu-nav-link');
-
-    if (sections.length === 0 || navLinks.length === 0) return;
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const id = entry.target.getAttribute('id');
-                navLinks.forEach(link => {
-                    if (link.getAttribute('href') === `#${id}`) {
-                        link.classList.add('active');
-                    } else {
-                        link.classList.remove('active');
-                    }
-                });
-            }
+    scrollSpy?.disconnect();
+    const navigation = document.querySelector('.menu-navigation');
+    scrollSpy = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) return;
+        navigation.querySelectorAll('a').forEach(link => {
+            const active = link.hash === `#${target.id}`;
+            link.classList.toggle('active', active);
+            if (active) navigation.scrollTo({ left: link.offsetLeft - navigation.clientWidth / 3, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
         });
-    }, {
-        rootMargin: '-140px 0px -60% 0px',
-        threshold: 0
-    });
-
-    sections.forEach(section => observer.observe(section));
+    }), { rootMargin: '-140px 0px -60% 0px' });
+    document.querySelectorAll('.menu-category').forEach(section => scrollSpy.observe(section));
 }
 
-// Adjust font size for menu items that wrap to multiple lines
-function adjustMenuItemFontSizes() {
-    const menuItems = document.querySelectorAll('.menu-table tbody td:nth-child(2)');
+/* ---------- utilidades ---------- */
 
-    menuItems.forEach((item) => {
-        // Create a hidden span to measure the actual text width
-        const measureSpan = document.createElement('span');
-        measureSpan.style.visibility = 'hidden';
-        measureSpan.style.position = 'absolute';
-        measureSpan.style.whiteSpace = 'nowrap';
-        measureSpan.textContent = item.textContent.trim();
-
-        // Copy font styles
-        const styles = window.getComputedStyle(item);
-        measureSpan.style.fontSize = styles.fontSize;
-        measureSpan.style.fontFamily = styles.fontFamily;
-        measureSpan.style.fontWeight = styles.fontWeight;
-
-        document.body.appendChild(measureSpan);
-
-        // Get the available width for the dish name
-        const availableWidth = item.offsetWidth - 10;
-        let textWidth = measureSpan.offsetWidth;
-        let fontSize = parseFloat(styles.fontSize);
-        const minFontSize = 12;
-
-        // If text is wider than available space, reduce font
-        if (textWidth > availableWidth) {
-            while (textWidth > availableWidth && fontSize > minFontSize) {
-                fontSize -= 0.5;
-                measureSpan.style.fontSize = fontSize + 'px';
-                textWidth = measureSpan.offsetWidth;
-            }
-
-            // Apply the reduced font size to the actual cell
-            item.style.fontSize = fontSize + 'px';
-        }
-
-        // Clean up
-        document.body.removeChild(measureSpan);
-    });
+function el(tag, attributes, ...children) {
+    const element = document.createElement(tag);
+    Object.entries(attributes).forEach(([name, value]) => element.setAttribute(name, value));
+    element.append(...children);
+    return element;
 }
-
-// Call on window resize with debounce
-let resizeTimeout;
-window.addEventListener('resize', () => {
-    clearTimeout(resizeTimeout);
-    resizeTimeout = setTimeout(adjustMenuItemFontSizes, 250);
-});
-
-// Mobile menu toggle
-document.addEventListener('DOMContentLoaded', () => {
-    const menuTrigger = document.querySelector('.menu-trigger');
-    const menu = document.querySelector('.menu');
-
-    if (menuTrigger && menu) {
-        menuTrigger.addEventListener('click', () => {
-            menu.classList.toggle('active');
-            menuTrigger.classList.toggle('active');
-        });
-    }
-});

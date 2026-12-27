@@ -199,8 +199,8 @@ h1, h2, .headline {
 .tortilla { transform-box: fill-box; transform-origin: center; transform: translateY(-170px) rotate(-22deg); }
 
 .ad-beer { padding-bottom: 0; background: #000; }
-.ad-beer .print { background: none; margin-inline: auto; width: min(100%, 420px); aspect-ratio: 4 / 5; }
-.ad-beer .print video { object-position: 50% 100%; }
+.ad-beer .print { background: none; margin-inline: auto; width: min(100%, 420px); aspect-ratio: 13 / 12; }
+.ad-beer .print video { object-position: 7% 100%; }
 
 .ad-break { padding: 24px; }
 .ad-break .print { aspect-ratio: 4 / 5; border: 1px solid var(--ink); }
@@ -294,8 +294,7 @@ h1, h2, .headline {
     .carousel { --visible: 3; }
     .ad-tortilla .drawing { order: 1; }
     .ad-beer { padding-block: 0; }
-    .ad-beer .print { width: 100%; height: calc(100svh - var(--head)); aspect-ratio: auto; }
-    .ad-beer .print video { object-fit: contain; }
+    .ad-beer .print { width: 100%; }
     .ad-break { grid-template-columns: 1fr; padding: 32px var(--gutter); }
     .ad-break .print { aspect-ratio: auto; height: calc(100svh - var(--head) - 64px); }
     .ad-dinner { padding-block: 0; padding-left: 0; }

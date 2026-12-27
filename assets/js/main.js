@@ -303,7 +303,7 @@ function renderReviews() {
                 ...Array.from({ length: 5 }, () => el('i', {}))),
             ...(text ? [el('blockquote', {}, text)] : []),
             el('p', {}, el('strong', {}, author), el('time', { datetime: date }, month.format(new Date(date)))))));
-    section.querySelector('.carousel').hidden = section.querySelector('.reviews-note span').hidden = !reviews.reviews.length;
+    section.querySelector('.carousel').hidden = !reviews.reviews.length;
     section.hidden = false;
 }
 

@@ -173,6 +173,27 @@ h1, h2, .headline {
 .lit.holiday .gas { stroke-width: 3.6; }
 .lit.holiday .core { stroke-width: 1.8; }
 
+/* cartas al director: recortes de periódico en un carrusel que gira solo */
+.ad-reviews[hidden], .carousel[hidden] { display: none; }
+.carousel { --visible: 1; --gap: 20px; min-width: 0; width: min(100%, calc(var(--visible) * 272px + (var(--visible) - 1) * var(--gap))); margin-inline: auto; }
+.letters { display: flex; align-items: start; gap: var(--gap); margin: 0 -8px; padding: 16px 8px; overflow: hidden; list-style: none; }
+.letter { flex: 0 0 calc((100% - (var(--visible) - 1) * var(--gap)) / var(--visible)); aspect-ratio: 1; display: flex; flex-direction: column; padding: 16px; border: 1px solid var(--ink); border-top: 6px double var(--ink); rotate: -.8deg; }
+.letter.tilted { rotate: .8deg; margin-top: 12px; }
+.turns { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
+.turns button { width: 48px; height: 48px; border: 2px solid var(--ink); border-radius: 6px; font-size: 1.25rem; }
+.turns button:hover { background: var(--ochre); color: var(--black); }
+.letter blockquote { margin: 12px 0; font-size: .9375rem; line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 9; overflow: hidden; white-space: pre-line; }
+.letter > p { margin-top: auto; }
+.letter time { display: block; font: 400 .8125rem/1.5 "Plex Mono", monospace; }
+.stars { display: flex; gap: 4px; }
+.stars i, .average::before { width: 20px; height: 20px; background: url(../../images/chapa/estrella.svg) center / contain no-repeat; }
+.average { display: flex; justify-content: center; align-items: center; gap: 12px; font: 500 1.125rem/1.5 "Plex Mono", monospace; }
+.average::before { content: ""; flex: none; width: 40px; height: 40px; }
+.average strong { font: 700 2.5rem/1 Fraunces, serif; }
+.ad :is(.average, .turns, .reviews-note) { max-width: none; }
+.reviews-note { text-align: center; }
+.reviews-note a { display: inline-block; padding-block: 10px; font-weight: 600; }
+
 .drawing { width: min(100%, 520px); margin-inline: auto; overflow: visible; }
 
 .tortilla { transform-box: fill-box; transform-origin: center; transform: translateY(-170px) rotate(-22deg); }
@@ -269,6 +290,8 @@ h1, h2, .headline {
     .ad .headline { font-size: clamp(3.5rem, 6.4vw, 7rem); }
     .ad-cap { padding-block: 0; padding-right: 0; }
     .door, .ad-dinner .print { margin: 0; height: 100%; aspect-ratio: auto; min-height: calc(100svh - var(--head)); }
+    .ad-reviews { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: 96px; }
+    .carousel { --visible: 3; }
     .ad-tortilla .drawing { order: 1; }
     .ad-beer { padding-block: 0; }
     .ad-beer .print { width: 100%; height: calc(100svh - var(--head)); aspect-ratio: auto; }

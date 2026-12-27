@@ -6,6 +6,7 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let translations = {};
 let menu = [];
 let schedule = null;
+let reviews = null;
 let language = initialLanguage();
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -17,6 +18,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     setupNeon();
     setLanguage(language);
     revealOnSight();
+    reviews = await loadReviews();
+    renderReviews();
+    setupCarousel();
 });
 
 /* ---------- idioma ---------- */
@@ -66,6 +70,7 @@ function setLanguage(next) {
     });
 
     renderMenu();
+    renderReviews();
     updateFilmToggle();
     window.onLanguageChange?.(next);
 }
@@ -267,6 +272,61 @@ function renderBulletin() {
     if (!bulletin) return;
     const holidays = schedule && holidayNotice(schedule, localTime(schedule.timezone, new Date()).date);
     setText(bulletin, [translate('banner-message'), holidays].filter(Boolean).join('   ·   '));
+}
+
+/* ---------- reseñas en Google: data/resenas.json ---------- */
+
+async function loadReviews() {
+    if (!document.querySelector('.ad-reviews')) return null;
+    try {
+        const response = await fetch('./data/resenas.json');
+        if (!response.ok) throw new Error(response.status);
+        return await response.json();
+    } catch (error) {
+        console.error('Error loading reviews:', error); // sin datos, la sección no se enseña
+        return null;
+    }
+}
+
+function renderReviews() {
+    if (!reviews) return;
+    const section = document.querySelector('.ad-reviews');
+    const letters = section.querySelector('.letters');
+    const month = new Intl.DateTimeFormat(language, { month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+    section.querySelector('.average').replaceChildren(
+        el('strong', {}, new Intl.NumberFormat(language, { minimumFractionDigits: 1 }).format(reviews.rating)),
+        translate('reviews-total').replace('{total}', new Intl.NumberFormat(language, { useGrouping: 'always' }).format(reviews.total)));
+    letters.replaceChildren(...reviews.reviews.map(({ author, date, text }, index) =>
+        el('li', { class: index % 2 ? 'letter tilted' : 'letter' },
+            el('span', { class: 'stars', role: 'img', 'aria-label': translate('review-rating') },
+                ...Array.from({ length: 5 }, () => el('i', {}))),
+            ...(text ? [el('blockquote', {}, text)] : []),
+            el('p', {}, el('strong', {}, author), el('time', { datetime: date }, month.format(new Date(date)))))));
+    section.querySelector('.carousel').hidden = section.querySelector('.reviews-note span').hidden = !reviews.reviews.length;
+    section.hidden = false;
+}
+
+function setupCarousel() {
+    const carousel = document.querySelector('.carousel');
+    if (!carousel || !reviews) return;
+    const letters = carousel.querySelector('.letters');
+
+    const turn = direction => {
+        const step = letters.children[1].offsetLeft - letters.children[0].offsetLeft;
+        if (direction > 0) letters.append(letters.firstElementChild);
+        else letters.prepend(letters.lastElementChild);
+        if (reducedMotion.matches) return;
+        const slide = [{ transform: `translateX(${direction * step}px)` }, { transform: 'none' }];
+        [...letters.children].forEach(letter => letter.animate(slide, { duration: 500, easing: 'steps(6)' }));
+        if (direction > 0) letters.lastElementChild.animate([{ opacity: 0 }, { opacity: 0 }], 500);
+    };
+
+    carousel.querySelectorAll('[data-turn]').forEach(button =>
+        button.addEventListener('click', () => turn(Number(button.dataset.turn))));
+    setInterval(() => {
+        if (isFilmRunning() && !document.hidden && !carousel.matches(':hover, :focus-within')) turn(1);
+    }, 5000);
 }
 
 /* ---------- carta ---------- */

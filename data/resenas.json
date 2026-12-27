@@ -1,0 +1,31 @@
+{
+    "rating": 4.6,
+    "total": 1035,
+    "reviews": [
+        {
+            "author": "Christian",
+            "date": "2026-12-27",
+            "text": "La comida riquísima, hacía tiempo que no me comía unas gambas al ajillo tan ricas. Todo lo demás, muy bien también."
+        },
+        {
+            "author": "Federico",
+            "date": "2026-12-12",
+            "text": "Buonissimo locale in una zona tranquilla dell’isola. Molte tapas, porzioni generose e prezzi giusti."
+        },
+        {
+            "author": "Martín",
+            "date": "2026-12-08",
+            "text": "Buena tasca. Reservamos para cenar a las 21:00.\nTodo perfecto. Servicio correcto, buena y variada comida, relación calidad precio muy buena. Recomendable."
+        },
+        {
+            "author": "Laurenz",
+            "date": "2026-11-20",
+            "text": "Tolle Tapasbar, haben viel gegessen und uns sehr wohl gefühlt. Fühlt sich sehr traditionell an, was uns sehr gut gefällt. Ordentlich große Portionen, leckere Getränke"
+        },
+        {
+            "author": "Frank",
+            "date": "2026-11-19",
+            "text": "Beste Mail der Insel"
+        }
+    ]
+}

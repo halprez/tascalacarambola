@@ -191,9 +191,9 @@
             "de": "Geöffnet: Mo-Fr, 18:00 bis 23:30 Uhr."
         },
         "ad-lamp": {
-            "es": "Busque el farol.",
-            "en": "Look for the lantern.",
-            "de": "Immer der Laterne nach."
+            "es": "¿Dónde estamos?",
+            "en": "Where are we?",
+            "de": "Wo sind wir?"
         },
         "phone": {
             "es": "Teléfono",
@@ -294,6 +294,41 @@
             "es": "La cocina cierra a las 22:30.",
             "en": "Kitchen closes at 10:30pm.",
             "de": "Küche schließt um 22:30 Uhr."
+        },
+        "ad-reviews": {
+            "es": "Opiniones de nuestros clientes",
+            "en": "What our guests say",
+            "de": "Das sagen unsere Gäste"
+        },
+        "reviews-note": {
+            "es": "Reseñas de 5 estrellas en Google.",
+            "en": "5-star reviews on Google.",
+            "de": "5-Sterne-Rezensionen auf Google."
+        },
+        "reviews-total": {
+            "es": "de media, con {total} reseñas en Google",
+            "en": "on average, from {total} Google reviews",
+            "de": "im Schnitt, bei {total} Google-Rezensionen"
+        },
+        "review-previous": {
+            "es": "Reseña anterior",
+            "en": "Previous review",
+            "de": "Vorherige Rezension"
+        },
+        "review-next": {
+            "es": "Reseña siguiente",
+            "en": "Next review",
+            "de": "Nächste Rezension"
+        },
+        "reviews-all": {
+            "es": "Leer todas en Google",
+            "en": "Read them all on Google",
+            "de": "Alle auf Google lesen"
+        },
+        "review-rating": {
+            "es": "5 de 5 estrellas",
+            "en": "5 out of 5 stars",
+            "de": "5 von 5 Sternen"
         }
     },
     "notes": "Edit the translations above to change any static text on the site. These strings are used in assets/js/main.js in the getTranslation() function."

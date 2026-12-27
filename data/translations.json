@@ -300,11 +300,6 @@
             "en": "What our guests say",
             "de": "Das sagen unsere Gäste"
         },
-        "reviews-note": {
-            "es": "Reseñas de 5 estrellas en Google.",
-            "en": "5-star reviews on Google.",
-            "de": "5-Sterne-Rezensionen auf Google."
-        },
         "reviews-total": {
             "es": "de media, con {total} reseñas en Google",
             "en": "on average, from {total} Google reviews",
